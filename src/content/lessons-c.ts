@@ -145,7 +145,7 @@ export const LESSONS_C: Lesson[] = [
         t: 'p',
         x: 'Từ đây, các thành phần biến dạng trên mặt z là',
       },
-      { t: 'math', tex: '\\varepsilon_x = -z\\frac{\\partial^2 w}{\\partial x^2}, \\quad \\varepsilon_y = -z\\frac{\\partial^2 w}{\\partial y^2}, \\quad \\gamma_{xy} = -z\\frac{\\partial^2 w}{\\partial x\\partial y}', display: true, caption: 'Biến dạng tấm Kirchhoff.' },
+      { t: 'math', tex: '\\varepsilon_x = -z\\frac{\\partial^2 w}{\\partial x^2}, \\quad \\varepsilon_y = -z\\frac{\\partial^2 w}{\\partial y^2}, \\quad \\gamma_{xy} = -2z\\frac{\\partial^2 w}{\\partial x\\partial y}', display: true, caption: 'Biến dạng tấm Kirchhoff.' },
       {
         t: 'p',
         x: 'Với vật liệu đồng chất đẳng hướng và phẳng nén (σz = τxz = τyz ≈ 0), mật độ năng lượng uốn cho độ cứng',
@@ -263,7 +263,7 @@ export const LESSONS_C: Lesson[] = [
         t: 'p',
         x: 'Với tấm trụ tròn mỏng, w = w(r,θ) và cùng giả thiết Kirchhoff. Phương trình vẫn là D∇⁴w = q, nhưng ∇⁴ là toán tử bậc bốn trong cực. Các ứng suất mômen có dạng',
       },
-      { t: 'math', tex: 'M_r = -D\\left(w_{,rr}+\\nu\\frac{1}{r}w_{,r}+\\nu\\frac{1}{r^2}w_{,\\theta\\theta}+\\frac{\\nu}{r^2}w\\right), \\quad M_\\theta = -D\\left(\\frac{1}{r}\\frac{\\partial}{\\partial r}\\left(r\\frac{\\partial w}{\\partial r}\\right)+\\nu\\frac{1}{r^2}w_{,\\theta\\theta}+\\frac{\\nu}{r^2}w\\right)', display: true, caption: 'Mômen radial và ngang.' },
+      { t: 'math', tex: 'M_r = -D\\left(w_{,rr}+\\nu\\left(\\frac{1}{r}w_{,r}+\\frac{1}{r^2}w_{,\\theta\\theta}\\right)\\right), \\quad M_\\theta = -D\\left(\\frac{1}{r}w_{,r}+\\frac{1}{r^2}w_{,\\theta\\theta}+\\nu w_{,rr}\\right)', display: true, caption: 'Mômen radial và ngang.' },
       { t: 'math', tex: 'M_{r\\theta} = -D(1-\\nu)\\left(\\frac{1}{r}\\frac{\\partial^2 w}{\\partial r\\partial \\theta} - \\frac{1}{r^2}\\frac{\\partial w}{\\partial \\theta}\\right)', display: true, caption: 'Mômen cắt rθ.' },
       {
         t: 'p',
@@ -281,7 +281,7 @@ export const LESSONS_C: Lesson[] = [
         problem: 'Tấm tròn bán kính a = 0.25 m, q = 10 kPa, E = 200 GPa, ν = 0.3, h = 0.05 m, bề mặt kẹp, chịu tải đều. Dùng w = q(a²-r²)²/(64D) để tính w_max và Mr tại tâm.',
         solution: [
           { t: 'p', x: 'D ≈ 2.29×10⁶ N·m như ví dụ 7.2. w_max tại r=0: q a⁴/(64D) = 10×10³×(0.25)⁴/(64×2.29×10⁶). (0.25)⁴ = 0.003906; q a⁴ ≈ 39.06; tử/64D ≈ 39.06/146.6×10⁶ ≈ 2.67×10⁻⁷ m ≈ 0.27 µm.' },
-          { t: 'p', x: 'Mr tại tâm: từ công thức, w,rr(0) = -4q a²/(64D), (1/r)w,r(0) = -4q a²/(64D); tổng = -8q a²/(64D) = -q a²/(8D); Mr = -D×(tổng) = q a²/8 = 10×10³×0.0625/8 ≈ 78.1 N·m/m.' },
+          { t: 'p', x: 'Mr tại tâm: từ công thức, w,rr(0) = -4q a²/(64D), (1/r)w,r(0) = -4q a²/(64D); tổng = -(1+ν)q a²/(16D); Mr = -D×(tổng) = q a²(1+ν)/16 = 10×10³×0.0625×1.3/16 ≈ 50.8 N·m/m.' },
           { t: 'callout', tone: 'info', title: 'Chế độ biên', x: 'Hình thức w ∝ (a²-r²)² thỏa w=0 và w,r=0 tại r=a, tức kẹp. Nếu đề bài là chống phẳng, dùng nghiệm chuỗi/khác; không dùng công thức này cho phẳng.' },
         ],
         result: 'w_max ≈ 0.27 µm; Mr(center) ≈ 78.1 N·m/m (kẹp).',
