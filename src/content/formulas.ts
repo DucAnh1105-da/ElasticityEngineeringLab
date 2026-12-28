@@ -73,12 +73,12 @@ export const FORMULAS: Formula[] = [
     name: 'Điều kiện tính nhất quán',
     nameEn: 'Compatibility conditions',
     tex: '\\varepsilon_{ij,kl} + \\varepsilon_{kl,ij} - \\varepsilon_{ik,jl} - \\varepsilon_{jl,ik} = 0',
-    conditions: 'Tồn tại u_i hạng hai trơn tuỳ; trong 2D có 3 điều kiện độc lập.',
+    conditions: 'Tồn tại trường chuyển vị đủ trơn; trong 3D có 6 phương trình độc lập, còn trong 2D có 1 phương trình vô hướng.',
     chapterId: 'ch2',
   },
   {
     id: 'plane-strain-def',
-    name: 'Định nghĩa phẳng nén chéo',
+    name: 'Định nghĩa biến dạng phẳng',
     nameEn: 'Plane strain definition',
     tex: '\\varepsilon_{zz} = \\gamma_{xz} = \\gamma_{yz} = 0',
     conditions: 'Mặt tại hai đầu thẳng và không biến đổi theo z; không phải điều kiện cho mọi vật thể 3D.',
@@ -87,7 +87,7 @@ export const FORMULAS: Formula[] = [
   // Chapter 3 — stress and equilibrium
   {
     id: 'traction',
-    name: 'Hệ thức lực cắt',
+    name: 'Vectơ lực mặt (traction)',
     nameEn: 'Traction relation',
     tex: 't_i = \\sigma_{ij} n_j',
     conditions: 'n là pháp tuyến đơn vị của mặt cắt; t là vectơ lực cắt đơn vị diện tích.',
@@ -200,7 +200,7 @@ export const FORMULAS: Formula[] = [
   },
   {
     id: 'plane-stress-hooke',
-    name: 'Hooke phẳng nén (plane stress)',
+    name: 'Hooke trạng thái ứng suất phẳng (plane stress)',
     nameEn: 'Plane-stress Hooke’s law',
     tex: '\\sigma_x = \\frac{E}{1-\\nu^2}(\\varepsilon_x+\\nu\\varepsilon_y), \\quad \\sigma_y = \\frac{E}{1-\\nu^2}(\\varepsilon_y+\\nu\\varepsilon_x), \\quad \\tau_{xy} = G\\gamma_{xy}',
     conditions: 'σz = τxz = τyz = 0; mỏng, mặt phẳng; dùng γxy kĩ thuật.',
@@ -208,7 +208,7 @@ export const FORMULAS: Formula[] = [
   },
   {
     id: 'plane-strain-hooke',
-    name: 'Hooke phẳng nén chéo (plane strain)',
+    name: 'Hooke trạng thái biến dạng phẳng (plane strain)',
     nameEn: 'Plane-strain Hooke’s law',
     tex: 'E^\\prime = \\frac{E}{1-\\nu^2}, \\quad \\nu^\\prime = \\frac{\\nu}{1-\\nu}; \\quad \\sigma_x = \\frac{E^\\prime}{1-\\nu^{\\prime2}}(\\varepsilon_x+\\nu^\\prime\\varepsilon_y), \\quad \\sigma_y = \\frac{E^\\prime}{1-\\nu^{\\prime2}}(\\varepsilon_y+\\nu^\\prime\\varepsilon_x), \\quad \\tau_{xy} = G\\gamma_{xy}, \\quad \\sigma_z = \\lambda(\\varepsilon_x+\\varepsilon_y)',
     conditions: 'εz = γxz = γyz = 0; E′ = E/(1−ν²), ν′ = ν/(1−ν) chỉ dùng cho phần trong mặt phẳng; σz = λ(εx+εy) nói chung khác 0.',
@@ -388,7 +388,7 @@ export const FORMULAS: Formula[] = [
   },
   {
     id: 'polar-plate-stresses',
-    name: 'Ứng suất tấm trong cực',
+    name: 'Mômen uốn tấm trong tọa độ cực',
     nameEn: 'Polar plate stresses',
     tex: 'M_r = -D\\left(w_{,rr}+\\nu\\left(\\frac{1}{r}w_{,r}+\\frac{1}{r^2}w_{,\\theta\\theta}\\right)\\right), \\quad M_\\theta = -D\\left(\\frac{1}{r}w_{,r}+\\frac{1}{r^2}w_{,\\theta\\theta}+\\nu w_{,rr}\\right), \\quad M_{r\\theta} = -D\\left(1-\\nu\\right)\\left(\\frac{1}{r}\\frac{\\partial^2 w}{\\partial r\\partial \\theta} - \\frac{1}{r^2}\\frac{\\partial w}{\\partial \\theta}\\right)',
     conditions: 'Trục r, θ; w dương theo chiều w.',
