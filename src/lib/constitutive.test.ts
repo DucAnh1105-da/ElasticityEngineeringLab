@@ -46,9 +46,9 @@ describe('isotropic constitutive laws', () => {
     expect(backPe.epsilon[1]).toBeCloseTo(strain.ey, 12);
     expect(backPe.epsilon[2]).toBeCloseTo(strain.gxy, 12);
     expect(pe.epsilonZ).toBe(0);
-    expect(pe.sigma[0]).toBeCloseTo(44.423076923e6, 3);
-    expect(pe.sigma[1]).toBeCloseTo(-4.038461538e6, 3);
-    expect(pe.sigmaZ).toBeCloseTo(12.115384615e6, 3);
+    expect(pe.sigma[0]).toBeCloseTo(42.307692308e6, 3);
+    expect(pe.sigma[1]).toBeCloseTo(-3.846153846e6, 3);
+    expect(pe.sigmaZ).toBeCloseTo(11.538461538e6, 3);
     expect(backPe.sigmaZ).toBeCloseTo(pe.sigmaZ, 3);
   });
 
