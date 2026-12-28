@@ -59,6 +59,13 @@ describe('grading', () => {
     expect(partial.score).toBeCloseTo((2 / 3) * questionMaxScore(q), 10);
   });
 
+  it('does not accept a keyword that only appears inside a longer word', () => {
+    const q: Question = { ...base, type: 'short', keywords: ['cat'], answer: 'x' };
+    const result = gradeQuestion(q, { kind: 'text', text: 'concatenate catalog' });
+    expect(result.correct).toBe(false);
+    expect(result.matchedKeywords).toHaveLength(0);
+  });
+
   it('normalizes Vietnamese and Greek symbols', () => {
     expect(normalizeVN('Đồng chất, σx, τxy')).toBe('dong chat sigma x tau xy');
   });
