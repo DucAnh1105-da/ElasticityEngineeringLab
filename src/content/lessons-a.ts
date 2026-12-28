@@ -138,7 +138,7 @@ export const LESSONS_A: Lesson[] = [
       { t: 'math', tex: 'u_i = a_i + \\omega_{ij}x_j, \\qquad \\omega_{ij} = -\\omega_{ji}, \\qquad \\varepsilon_{ij} = 0', display: true, caption: 'Chuyển động cứng không sinh biến dạng nhỏ.' },
       {
         t: 'p',
-        x: 'Không bộ εij tùy ý tồn tại; chúng phải là gradient của một trường u. Điều kiện tính nhất quán là các đạo hàm bậc ba của u bằng 0 theo thứ tự, khử u, cho các phương trình chỉ còn ε. Trong 3D có 6 phương trình tương thích độc lập; trong bài toán 2D chỉ còn một phương trình vô hướng.',
+        x: 'Không bộ εij tùy ý tồn tại; chúng phải là gradient của một trường u. Điều kiện tính nhất quán xuất phát từ tính giao hoán của các đạo hàm hỗn hợp của trường chuyển vị; khử u thu được các phương trình chỉ còn ε. Trong 3D có 6 phương trình tương thích độc lập; trong bài toán 2D chỉ còn một phương trình vô hướng.',
       },
       { t: 'math', tex: '\\varepsilon_{ij,kl} + \\varepsilon_{kl,ij} - \\varepsilon_{ik,jl} - \\varepsilon_{jl,ik} = 0', display: true, caption: 'Điều kiện tính nhất quán đầy đủ (đại cú pháp).' },
       { t: 'math', tex: '\\frac{\\partial^2 \\varepsilon_{xx}}{\\partial y^2} + \\frac{\\partial^2 \\varepsilon_{yy}}{\\partial x^2} - 2\\frac{\\partial^2 \\varepsilon_{xy}}{\\partial x\\partial y} = 0 \\quad (\\varepsilon_{xy} \\text{ tensor})', display: true, caption: 'Điều kiện nhất quán 2D với εxy tensor.' },
