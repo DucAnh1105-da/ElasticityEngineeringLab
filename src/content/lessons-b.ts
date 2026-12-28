@@ -44,7 +44,7 @@ export const LESSONS_B: Lesson[] = [
       { t: 'math', tex: '\\lambda = \\frac{E\\nu}{(1+\\nu)(1-2\\nu)}, \\quad \\mu = G = \\frac{E}{2(1+\\nu)}, \\quad K = \\lambda + \\frac{2}{3}\\mu', display: true, caption: 'Hệ số Lamé và môđun thử.' },
       {
         t: 'p',
-        x: 'Với trạng thái phẳng nén (plane stress), σz = τxz = τyz = 0. Phần trong mặt phẳng vẫn dùng công thức 3D với σz = 0; độ dày z co/giãn theo εz = -ν/E(σx + σy). Với phẳng nén chéo (plane strain), εz = γxz = γyz = 0; phần trong mặt phẳng tương đương một vật liệu với E′ = E/(1-ν²), ν′ = ν/(1-ν), nhưng σz ≠ 0 và không làm việc trong mật độ năng lượng theo z.',
+        x: 'Với trạng thái phẳng nén (plane stress), σz = τxz = τyz = 0. Phần trong mặt phẳng vẫn dùng công thức 3D với σz = 0; độ dày z co/giãn theo εz = -ν/E(σx + σy). Với phẳng nén chéo (plane strain), εz = γxz = γyz = 0; phần trong mặt phẳng tương đương một vật liệu với E′ = E/(1-ν²), ν′ = ν/(1-ν), nhưng σz ≠ 0 nhưng εz = 0 nên không đóng góp vào công biến dạng theo phương z.',
       },
       { t: 'math', tex: 'E^\\prime = \\frac{E}{1-\\nu^2}, \\quad \\nu^\\prime = \\frac{\\nu}{1-\\nu}', display: true, caption: 'Hệ số hiệu dụng cho phẳng nén chéo.' },
       {
@@ -59,7 +59,7 @@ export const LESSONS_B: Lesson[] = [
           { t: 'math', tex: '\\tau_{xy} = \\frac{200\\times10^9}{2(1.3)}(50\\times10^{-6}) \\approx 3.85\\ \\text{MPa}', display: true },
           { t: 'math', tex: '\\varepsilon_z = -\\frac{\\nu}{E}(\\sigma_x+\\sigma_y) \\approx -4.29\\times10^{-5}', display: true },
           { t: 'math', tex: 'w = \\tfrac{1}{2}(\\sigma_x\\varepsilon_x + \\sigma_y\\varepsilon_y + \\tau_{xy}\\gamma_{xy}) \\approx 4.27\\times10^3 \\ \\text{J/m}^3', display: true },
-          { t: 'callout', tone: 'info', title: 'Lưu ý đơn vị', x: 'E ở Pa, biến dạng không thứ nguyên, σ ở Pa. Khi báo GPa, đổi 10⁹ Pa. εz là độ co dày tương đối; không phải độ dày tuyệt đối.' },
+          { t: 'callout', tone: 'info', title: 'Lưu ý đơn vị', x: 'E ở Pa, biến dạng không thứ nguyên, σ ở Pa. Khi báo MPa, đổi Pa sang MPa bằng cách chia 10⁶. εz là độ co dày tương đối; không phải độ dày tuyệt đối.' },
         ],
         result: 'σx ≈ 37.36 MPa, σy ≈ -8.79 MPa, τxy ≈ 3.85 MPa, εz ≈ -4.29×10⁻⁵, w ≈ 4.27 kJ/m³.',
       },
