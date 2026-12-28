@@ -131,7 +131,11 @@ export function solveFem1D(model: BarModel): Fem1DResult {
       return x < model.nodes[model.fixedNode] ? 0 : ((model.tipLoad ?? 0) * (x - model.nodes[model.fixedNode])) / (model.E * model.A);
     }
     const p = model.distributedLoad ?? 0;
-    const primitive = (position: number) => model.length * position - (position * position) / 2;\n    return (p / (model.E * model.A)) * (primitive(x) - primitive(model.nodes[model.fixedNode]));
+    const fixedX = model.nodes[model.fixedNode];
+    const exact = x <= fixedX
+      ? (p * (fixedX * fixedX - x * x)) / (2 * model.E * model.A)
+      : (p / (model.E * model.A)) * (model.length * (x - fixedX) - (x * x - fixedX * fixedX) / 2);
+    return exact;
   });
   const maxError = Math.max(...model.nodes.map((x, i) => Math.abs(u[i] - exactAtNodes[i])));
   const tipExact = exactAtNodes[nNodes - 1];
