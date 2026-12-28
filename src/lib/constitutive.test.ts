@@ -36,14 +36,20 @@ describe('isotropic constitutive laws', () => {
     expect(back.epsilon[1]).toBeCloseTo(strain.ey, 14);
     expect(back.epsilon[2]).toBeCloseTo(strain.gxy, 14);
     expect(ps.sigmaZ).toBe(0);
-    expect(ps.sigma[0]).toBeCloseTo(37.362637363e6, 3);\n    expect(ps.sigma[1]).toBeCloseTo(-8.791208791e6, 3);\n    expect(ps.sigma[2]).toBeCloseTo(3.846153846e6, 3);
+    expect(ps.sigma[0]).toBeCloseTo(37.362637363e6, 3);
+    expect(ps.sigma[1]).toBeCloseTo(-8.791208791e6, 3);
+    expect(ps.sigma[2]).toBeCloseTo(3.846153846e6, 3);
 
     const pe = planeStrainFromStrain(strain, E, nu);
     const backPe = planeStrainFromStress({ sx: pe.sigma[0], sy: pe.sigma[1], txy: pe.sigma[2] }, E, nu);
     expect(backPe.epsilon[0]).toBeCloseTo(strain.ex, 12);
     expect(backPe.epsilon[1]).toBeCloseTo(strain.ey, 12);
     expect(backPe.epsilon[2]).toBeCloseTo(strain.gxy, 12);
-    expect(pe.epsilonZ).toBe(0);\n    expect(pe.sigma[0]).toBeCloseTo(44.423076923e6, 3);\n    expect(pe.sigma[1]).toBeCloseTo(-4.038461538e6, 3);\n    expect(pe.sigmaZ).toBeCloseTo(12.115384615e6, 3);\n    expect(backPe.sigmaZ).toBeCloseTo(pe.sigmaZ, 3);
+    expect(pe.epsilonZ).toBe(0);
+    expect(pe.sigma[0]).toBeCloseTo(44.423076923e6, 3);
+    expect(pe.sigma[1]).toBeCloseTo(-4.038461538e6, 3);
+    expect(pe.sigmaZ).toBeCloseTo(12.115384615e6, 3);
+    expect(backPe.sigmaZ).toBeCloseTo(pe.sigmaZ, 3);
   });
 
   it('plane-stress energy matches the 2D work formula', () => {
