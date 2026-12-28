@@ -6,20 +6,20 @@
 npm ci
 npm run build          # tsc -b && vite build
 npx tsc --noEmit       # typecheck
-npm test               # vitest run (34 tests, 8 files)
+npm test               # vitest run (36 tests, 8 files)
 npm run preview        # bản build tại http://localhost:4173
 ```
 
 ## Test tự động
 
-- `constitutive.test.ts`: Hooke/3D/phẳng, đơn vị, điều kiện.
+- `constitutive.test.ts`: Hooke 3D, Plane Stress/Plane Strain, giá trị tham chiếu độc lập, ứng suất ngoài mặt phẳng, năng lượng và điều kiện.
 - `matrix.test.ts`, `math.test.ts`: ma trận, determinant, hệ phương trình, chỉ số.
-- `fem1d.test.ts`: phần tử 1D, ghép, tải đầu, so sánh PL/EA.
-- `scoring.test.ts`: MCQ, numeric tolerance, keyword/partial credit, mastery states.
+- `fem1d.test.ts`: phần tử 1D, ghép, tải đầu/tải phân bố, gối cố định tại nút bất kỳ, so sánh nghiệm giải tích.
+- `scoring.test.ts`: MCQ, numeric tolerance, keyword/partial credit (không khớp chuỗi con), mastery states.
 - `storage.test.ts`: sanitize, export/import, cập nhật state.
 - `progress.test.ts`: tổng lượt trả lời (practice + exam), accuracy practice vs overall.
 
-Toàn bộ test hiện tại pass (34/34) tại thời điểm ghi nhận.
+Bộ test đã được mở rộng lên 36 test. Trạng thái pass 34/34 là kết quả ghi nhận trước đợt academic audit; chưa chạy lại 36 test sau các thay đổi hiện tại. Cần thực thi `npm ci`, `npm test`, `npm run build` và `npx tsc --noEmit` trước khi phát hành.
 
 ## Kiểm tra tay đã thực hiện (vite preview)
 
