@@ -55,7 +55,7 @@ export function createBarModel(params: {
   if (!(E > 0) || !(A > 0)) throw new Error('E và diện tích A phải lớn hơn 0.');
   if (!Number.isInteger(nElements) || nElements < 1) throw new Error('Số phần tử phải là số nguyên dương.');
   const fixedNode = params.fixedNode ?? 0;
-  if (fixedNode < 0 || fixedNode > nElements) throw new Error('Nút cố định không hợp lệ.');
+  if (!Number.isInteger(fixedNode) || fixedNode < 0 || fixedNode > nElements) throw new Error('Nút cố định phải là chỉ số nguyên trong [0, số phần tử].');
   const loadCase = params.loadCase ?? 'tip';
   if (loadCase === 'tip' && !(params.tipLoad && params.tipLoad > 0)) {
     throw new Error('Với tải trọng đầu đề, cần tải trọng P > 0.');
@@ -128,10 +128,10 @@ export function solveFem1D(model: BarModel): Fem1DResult {
 
   const exactAtNodes = model.nodes.map((x) => {
     if (model.loadCase === 'tip') {
-      return ((model.tipLoad ?? 0) * x) / (model.E * model.A);
+      return ((model.tipLoad ?? 0) * (x - model.nodes[model.fixedNode])) / (model.E * model.A);
     }
     const p = model.distributedLoad ?? 0;
-    return (p / (model.E * model.A)) * (model.length * x - (x * x) / 2);
+    const primitive = (position: number) => model.length * position - (position * position) / 2;\n    return (p / (model.E * model.A)) * (primitive(x) - primitive(model.nodes[model.fixedNode]));
   });
   const maxError = Math.max(...model.nodes.map((x, i) => Math.abs(u[i] - exactAtNodes[i])));
   const tipExact = exactAtNodes[nNodes - 1];
