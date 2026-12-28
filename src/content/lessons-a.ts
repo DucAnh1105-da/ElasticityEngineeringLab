@@ -23,14 +23,14 @@ export const LESSONS_A: Lesson[] = [
       },
       {
         t: 'p',
-        x: 'Chỉ số có thể đặt dưới hoặc trên. Với trường hợp cơ học điển hình, chỉ số dưới thường chỉ hệ số cơ bản (không gian), còn chỉ số trên có thể là chỉ số thế năng hoặc chỉ số thời gian. Trong tài liệu AS2011, phần lớn công thức dùng chỉ số dưới cho không gian 3 chiều: i, j, k = 1, 2, 3. Cần đọc kỹ quy ước của từng nguồn; nếu tài liệu dùng chỉ số trên cho không gian, quy tắc tổng hợp vẫn giữ nguyên.',
+        x: 'Trong ký hiệu tensor, chỉ số trên biểu thị thành phần phản biến (contravariant), chỉ số dưới biểu thị thành phần hiệp biến (covariant); chúng không phải ký hiệu cho thế năng hay thời gian. Trong hệ Descartes trực chuẩn của cơ học cổ điển, metric là δij nên thường có thể đồng nhất cách viết chỉ số trên/dưới. Quy tắc Einstein tổng quát ghép một chỉ số trên với một chỉ số dưới; một số tài liệu kỹ thuật dùng quy ước chỉ số dưới lặp trong hệ Descartes trực chuẩn.',
       },
       { t: 'math', tex: 'x_1, x_2, x_3 \\quad \\text{hoặc} \\quad x_i, \\; i=1,2,3', display: true, caption: 'Ba biến số tương đương với ba chỉ số.' },
       {
         t: 'callout',
         tone: 'key',
         title: 'Quy tắc Einstein',
-        x: 'Khi một chỉ số **lặp lại hai lần** trong cùng một số hạng (một lần dưới, một lần trên, hoặc cả hai đều dưới theo quy ước của tài liệu), số hạng được tổng theo mọi giá trị của chỉ số đó. Chỉ số chỉ xuất hiện một lần là chỉ số tự do và phải giống nhau ở các số hạng của một biểu thức.',
+        x: 'Khi một chỉ số **lặp lại hai lần** trong cùng một số hạng (một lần trên và một lần dưới trong ký hiệu tensor tổng quát (hoặc hai chỉ số dưới theo quy ước Descartes trực chuẩn)), số hạng được tổng theo mọi giá trị của chỉ số đó. Chỉ số chỉ xuất hiện một lần là chỉ số tự do và phải giống nhau ở các số hạng của một biểu thức.',
       },
       { t: 'math', tex: 'a_i b_i = \\sum_{i=1}^{n} a_i b_i = a_1b_1 + a_2b_2 + \\cdots + a_nb_n', display: true, caption: 'Tích vô hướng viết gọn.' },
       {
@@ -45,7 +45,7 @@ export const LESSONS_A: Lesson[] = [
       { t: 'math', tex: '\\varepsilon_{ijk} = \\begin{cases} +1 & (i,j,k) \\text{ hoán vị chẵn của } (1,2,3) \\\\ -1 & (i,j,k) \\text{ hoán vị lẻ} \\\\ 0 & \\text{có chỉ số trùng} \\end{cases}', display: true, caption: 'Levi-Civita (spin) dùng cho tích chéo và vi phân tensor.' },
       {
         t: 'p',
-        x: 'Với Levi-Civita, tích chéo của hai vectơ được viết là (a × b)i = εijk aj bk. Ví dụ a × b có thành phần thứ ba là ε312 a1b2 + ε321 a2b1 = a1b2 - a2b1, đúng với công thức quen thuộc. Levi-Civita không phải tensor trong mọi chuyển đổi Tucker; nó là tensor tham số (pseudotensor), nhưng trong toán tử cơ học tĩnh thường dùng như một ký hiệu tiện lợi.',
+        x: 'Với Levi-Civita, tích chéo của hai vectơ được viết là (a × b)i = εijk aj bk. Ví dụ a × b có thành phần thứ ba là ε312 a1b2 + ε321 a2b1 = a1b2 - a2b1, đúng với công thức quen thuộc. Levi-Civita là tensor phản đối xứng trong phép biến đổi trực giao bảo toàn định hướng; dưới phép biến đổi đảo định hướng, nó biến đổi như một pseudotensor. Trong hệ Descartes thuận tay phải, thường dùng như ký hiệu tiện lợi cho tích chéo.',
       },
       {
         t: 'p',
@@ -138,7 +138,7 @@ export const LESSONS_A: Lesson[] = [
       { t: 'math', tex: 'u_i = a_i + \\omega_{ij}x_j, \\qquad \\omega_{ij} = -\\omega_{ji}, \\qquad \\varepsilon_{ij} = 0', display: true, caption: 'Chuyển động cứng không sinh biến dạng nhỏ.' },
       {
         t: 'p',
-        x: 'Không bộ εij tùy ý tồn tại; chúng phải là gradient của một trường u. Điều kiện tính nhất quán là các đạo hàm bậc ba của u bằng 0 theo thứ tự, khử u, cho các phương trình chỉ còn ε. Trong 3D có 6 điều kiện độc lập (trong trường hợp hợp lăn); trong 2D có 3 điều kiện.',
+        x: 'Không bộ εij tùy ý tồn tại; chúng phải là gradient của một trường u. Điều kiện tính nhất quán là các đạo hàm bậc ba của u bằng 0 theo thứ tự, khử u, cho các phương trình chỉ còn ε. Trong 3D có 6 phương trình tương thích độc lập; trong bài toán 2D chỉ còn một phương trình vô hướng.',
       },
       { t: 'math', tex: '\\varepsilon_{ij,kl} + \\varepsilon_{kl,ij} - \\varepsilon_{ik,jl} - \\varepsilon_{jl,ik} = 0', display: true, caption: 'Điều kiện tính nhất quán đầy đủ (đại cú pháp).' },
       { t: 'math', tex: '\\frac{\\partial^2 \\varepsilon_{xx}}{\\partial y^2} + \\frac{\\partial^2 \\varepsilon_{yy}}{\\partial x^2} - 2\\frac{\\partial^2 \\varepsilon_{xy}}{\\partial x\\partial y} = 0 \\quad (\\varepsilon_{xy} \\text{ tensor})', display: true, caption: 'Điều kiện nhất quán 2D với εxy tensor.' },
@@ -158,8 +158,8 @@ export const LESSONS_A: Lesson[] = [
       {
         t: 'callout',
         tone: 'info',
-        title: 'Phẳng nén chéo',
-        x: 'Trạng thái phẳng nén chéo (plane strain) có εzz = γxz = γyz = 0: mặt đứng tại hai đầu không biến đổi theo z. Đây là giả thiết cho đuct/đường hầm dài, không đồng nghĩa với σz = 0 (đó là phẳng nén/plane stress của tấm mỏng). Chương 4 sẽ liên hệ hai trạng thái này.',
+        title: 'Biến dạng phẳng',
+        x: 'Trạng thái biến dạng phẳng (plane strain) có εzz = γxz = γyz = 0: mặt đứng tại hai đầu không biến đổi theo z. Đây là giả thiết cho đuct/đường hầm dài, không đồng nghĩa với σz = 0 (đó là phẳng nén/plane stress của tấm mỏng). Chương 4 sẽ liên hệ hai trạng thái này.',
       },
       { t: 'exids', ids: ['ex-2-1', 'ex-2-2', 'ex-2-3', 'ex-2-4', 'ex-2-5'] },
       { t: 'formulaIds', ids: ['deformation-gradient', 'small-strain', 'rigid-motion', 'compatibility', 'plane-strain-def'] },
@@ -170,7 +170,7 @@ export const LESSONS_A: Lesson[] = [
     keyTakeaways: [
       'εij = 1/2(ui,j + uj,i); γij kĩ thuật = 2εij.',
       'Chuyển động cứng cho ε = 0 nhưng gradien u ≠ 0.',
-      'Điều kiện nhất quán bảo đảm ε đến từ một trường u; 2D có 3 điều kiện độc lập.',
+      'Điều kiện nhất quán bảo đảm ε đến từ một trường u; trong 2D có một phương trình vô hướng độc lập.',
     ],
     references: [
       { author: 'BK Study Library', title: 'Lý thuyết đàn hồi — Chương 2: Quan hệ giữa biến dạng và chuyển vị (AS2011)', year: 2026, url: 'https://bk-study-library.github.io/hcmut-library/mon/ly-thuyet-dan-hoi/', kind: 'hcmut' },
