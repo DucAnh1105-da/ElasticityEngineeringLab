@@ -60,7 +60,7 @@ Toàn bộ dữ liệu nằm dưới key `mechanics-elasticity-state-v1` trong `
 
 ## Kiểm chứng
 
-- Bộ kiểm thử Vitest hiện có 36 test qua 8 file, gồm constitutive, matrix, math, FEM 1D, scoring, storage và progress. Đã bổ sung regression tests cho giá trị tham chiếu Plane Stress/Plane Strain, nghiệm FEM với gối cố định bên trong và so khớp từ khóa theo cụm từ.
+- Bộ kiểm thử Vitest hiện có 37 test qua 8 file, gồm constitutive, matrix, math, FEM 1D, scoring, storage và progress. Đã bổ sung regression tests cho giá trị tham chiếu Plane Stress/Plane Strain, nghiệm FEM với gối cố định bên trong và so khớp từ khóa theo cụm từ.
 - Các lần build/typecheck và kiểm tra giao diện được ghi nhận trước đợt academic audit; **chưa chạy lại** sau các commit sửa học thuật hiện tại. Trước khi phát hành cần chạy `npm test`, `npm run build` và `npm run typecheck` trên môi trường Node.js.
 - Kiểm tra tay/E2E bằng trình duyệt không thay thế suite E2E tự động đầy đủ; xem `docs/TESTING.md`.
 
