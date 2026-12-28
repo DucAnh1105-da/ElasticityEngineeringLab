@@ -1,0 +1,357 @@
+import type { Lesson } from './types';
+
+export const LESSONS_C: Lesson[] = [
+  {
+    id: 'ch6-1',
+    chapterId: 'ch6',
+    title: 'Tọa độ cực: đạo hàm, biến dạng và cân bằng',
+    titleEn: 'Polar coordinates: derivatives, strain, and equilibrium',
+    summary:
+      'Chuyển đổi cơ học sang tọa độ cực: đạo hàm, thành phần biến dạng, cân bằng và hệ cơ bản phụ thuộc góc. Nhấn mạnh các số hạng 1/r và điều kiện tại gốc tọa độ.',
+    minutes: 45,
+    objectives: [
+      'Viết đạo hàm theo x, y dưới dạng đạo hàm r, θ.',
+      'Tính εrr, εθθ, γrθ từ trường chuyển vị cực.',
+      'Viết phương trình cân bằng cực và giải thích số hạng 1/r.',
+      'Nhận biết các dạng nghiệm đơn trị và điều kiện tại r = 0.',
+    ],
+    prerequisites: ['Chương 5: Descartes, cân bằng', 'Toán tọa độ cực'],
+    content: [
+      {
+        t: 'p',
+        x: 'Tọa độ cực đặc biệt hữu dụng khi vật thể/ tải có đối xứng tròn. Độ lớn toạ độ r và góc θ; để tính đạo hàm, cần đổi cơ sở từ (e_x, e_y) sang (e_r, e_θ). Các đơn vị vị trí e_r, e_θ không phải hằng số theo góc, nên đạo hàm theo θ có thêm thành phần do cơ sở quay.',
+      },
+      { t: 'math', tex: '\\frac{\\partial}{\\partial x} = \\cos\\theta\\frac{\\partial}{\\partial r} - \\frac{\\sin\\theta}{r}\\frac{\\partial}{\\partial \\theta}, \\quad \\frac{\\partial}{\\partial y} = \\sin\\theta\\frac{\\partial}{\\partial r} + \\frac{\\cos\\theta}{r}\\frac{\\partial}{\\partial \\theta}', display: true, caption: 'Đạo hàm Descartes theo cực.' },
+      {
+        t: 'p',
+        x: 'Với chuyển vị u = u_r e_r + u_θ e_θ, các thành phần biến dạng phẳng là',
+      },
+      { t: 'math', tex: '\\varepsilon_{rr} = \\frac{\\partial u_r}{\\partial r}, \\quad \\varepsilon_{\\theta\\theta} = \\frac{1}{r}\\frac{\\partial u_\\theta}{\\partial \\theta} + \\frac{u_r}{r}, \\quad \\gamma_{r\\theta} = r\\frac{\\partial}{\\partial r}\\left(\\frac{u_\\theta}{r}\\right) + \\frac{1}{r}\\frac{\\partial u_r}{\\partial \\theta}', display: true, caption: 'Biến dạng phẳng trong cực.' },
+      {
+        t: 'p',
+        x: 'Cân bằng cực có số hạng 1/r do chênh lệch σrr - σθθ và do đạo hàm góc của τrθ. Đây là kết quả của việc hình học ô kiến, không phải sai sót ký hiệu.',
+      },
+      { t: 'math', tex: '\\frac{\\partial \\sigma_{rr}}{\\partial r} + \\frac{1}{r}(\\sigma_{rr}-\\sigma_{\\theta\\theta}) + \\frac{1}{r}\\frac{\\partial \\tau_{r\\theta}}{\\partial \\theta} + b_r = 0', display: true, caption: 'Cân bằng radial.' },
+      { t: 'math', tex: '\\frac{1}{r^2}\\frac{\\partial (r^2 \\tau_{r\\theta})}{\\partial r} + \\frac{1}{r}\\frac{\\partial \\sigma_{\\theta\\theta}}{\\partial \\theta} + b_\\theta = 0', display: true, caption: 'Cân bằng ngang.' },
+      {
+        t: 'p',
+        x: 'Hàm Airy trong cực được xây dựng để tự thỏa cân bằng; công thức các thành phần có dạng phân thức 1/r và 1/r². Phương trình biharmonic trong cực là bình phương toán tử Laplacian cực. Nghiệm có dạng theo lũy thừa r và lượng giác theo θ; các lũy thừa âm hoặc log có thể gây bất ổn tại gốc, cần loại bằng điều kiện vật lý.',
+      },
+      { t: 'math', tex: '\\sigma_{rr} = \\frac{1}{r}\\frac{\\partial \\varphi}{\\partial r} + \\frac{1}{r^2}\\frac{\\partial^2 \\varphi}{\\partial \\theta^2}, \\quad \\sigma_{\\theta\\theta} = \\frac{\\partial^2 \\varphi}{\\partial r^2}, \\quad \\tau_{r\\theta} = \\frac{1}{r^2}\\frac{\\partial \\varphi}{\\partial \\theta} - \\frac{1}{r}\\frac{\\partial^2 \\varphi}{\\partial r\\partial \\theta}', display: true, caption: 'Airy trong cực (quy ước của tài liệu này).' },
+      {
+        t: 'example',
+        title: 'Ví dụ 6.1 — Kiểm tra φ = r²cos2θ',
+        problem: 'Với φ = r²cos2θ, tính σrr, σθθ, τrθ bằng công thức Airy cực và kiểm tra phương trình cân bằng radial tại θ = 0.',
+        solution: [
+          { t: 'p', x: 'φ,r = 2r cos2θ; φ,rr = 2 cos2θ; φ,θ = -2r² sin2θ; φ,θθ = -4r² cos2θ; φ,rθ = -4r sin2θ.' },
+          { t: 'math', tex: '\\sigma_{rr} = \\frac{1}{r}(2r\\cos2\\theta) + \\frac{1}{r^2}(-4r^2\\cos2\\theta) = -2\\cos2\\theta', display: true },
+          { t: 'math', tex: '\\sigma_{\\theta\\theta} = 2\\cos2\\theta, \\quad \\tau_{r\\theta} = \\frac{1}{r^2}(-2r^2\\sin2\\theta) - \\frac{1}{r}(-4r\\sin2\\theta) = 2\\sin2\\theta', display: true },
+          { t: 'p', x: 'Tại θ = 0: σrr = -2, σθθ = 2, τrθ = 0. Cân bằng radial: ∂σrr/∂r = 0; (σrr-σθθ)/r = -4/r; (1/r)∂τrθ/∂θ = (1/r)(4) = 4/r; tổng = 0. Thỏa.' },
+          { t: 'callout', tone: 'info', title: 'Đối chiếu Descartes', x: 'φ = r²cos2θ = x² - y², ứng suất Descartes là σx = -2, σy = 2, τxy = 0; chuyển sang cực cho đúng các giá trị trên. Đây là kiểm tra tốt cho công thức cực.' },
+        ],
+        result: 'σrr = -2cos2θ, σθθ = 2cos2θ, τrθ = 2sin2θ (đơn vị φ); cân bằng thỏa.',
+      },
+      { t: 'callout', tone: 'warn', title: 'Lỗi thường gặp', x: '(1) Thiếu 1/r trong đạo hàm góc. (2) Dùng công thức Descartes cho σrr, σθθ mà không đổi cơ sở. (3) Chấp nhận nghiệm có r^n âm hoặc log tại gốc khi vật lý không cho phép. (4) Lẫn γrθ với εrθ tensor.' },
+      { t: 'exids', ids: ['ex-6-1', 'ex-6-2', 'ex-6-3', 'ex-6-4'] },
+      { t: 'formulaIds', ids: ['polar-gradient', 'polar-strain', 'polar-equilibrium', 'polar-airie', 'polar-biharmonic'] },
+      { t: 'p', x: 'Tóm lại: cực thay đổi đạo hàm và cân bằng bằng các số hạng 1/r; Airy cực vẫn là công cụ chính; điều kiện tại gốc loại nghiệm không ổn định. Chương 6.2 vận dụng vào các bài toán phẳng có đối xứng tròn.' },
+    ],
+    formulaIds: ['polar-gradient', 'polar-strain', 'polar-equilibrium', 'polar-airie', 'polar-biharmonic'],
+    exerciseIds: ['ex-6-1', 'ex-6-2', 'ex-6-3', 'ex-6-4'],
+    keyTakeaways: [
+      'Đạo hàm cực có 1/r và cơ sở biến thiên theo θ.',
+      'Cân bằng cực có số hạng 1/r (σrr-σθθ) và đạo hàm góc τrθ.',
+      'Airy cực + ∇⁴φ=0; nghiệm log/âm cần kiểm tra tại gốc.',
+    ],
+    references: [
+      { author: 'BK Study Library', title: 'Lý thuyết đàn hồi — Chương 6: Bài toán phẳng trong hệ tọa độ cực (AS2011)', year: 2026, url: 'https://bk-study-library.github.io/hcmut-library/mon/ly-thuyet-dan-hoi/', kind: 'hcmut' },
+      { author: 'S. Timoshenko, J. N. Goodier', title: 'Theory of Elasticity', year: 1970, locator: 'Ch. 6', kind: 'textbook' },
+    ],
+  },
+  {
+    id: 'ch6-2',
+    chapterId: 'ch6',
+    title: 'Giải pháp phẳng trong cực và biện luận điều kiện biên',
+    titleEn: 'Polar plane solutions and boundary-value discussion',
+    summary:
+      'Dùng các nghiệm biharmonic cực để giải bài toán phẳng có đối xứng tròn; biện luận điều kiện biên, kiểm tra tại gốc và so sánh với Descartes.',
+    minutes: 35,
+    objectives: [
+      'Xây dựng nghiệm φ dạng r^n cos/sin nθ và các thành phần liên quan.',
+      'Áp điều kiện biên tròn để xác định hằng số.',
+      'Kiểm tra tính liên tục/ổn định tại r = 0.',
+      'So sánh nghiệm polar với Descartes trong trường hợp đặc biệt.',
+    ],
+    prerequisites: ['Chương 6.1', 'Chương 5.2: quy trình biện luận'],
+    content: [
+      {
+        t: 'p',
+        x: 'Với φ có dạng r^n cos nθ hoặc r^n sin nθ (n ≠ 0), các đạo hàm bậc tư tạo bằng 0, nên thỏa ∇⁴φ=0. Các nghiệm n = 0 có dạng ln r, r², r²lnr; chúng cần xử lý cẩn thận tại gốc. Sau khi có σ(r,θ), áp điều kiện biên trên r = a (và có thể r = b nếu có lỗ) để xác định hằng số.',
+      },
+      {
+        t: 'p',
+        x: 'Điều kiện biên thường là σrr, σrθ hoặc chuyển vị ur, uθ cho trước. Với trạng thái phẳng, có thể dùng Hooke để chuyển giữa σ và ε; nếu bài toán cho u, phải tính ε từ u rồi đối chiếu. Không lẫn điều kiện ứng suất với điều kiện chuyển vị.',
+      },
+      {
+        t: 'example',
+        title: 'Ví dụ 6.2 — Kiểm tra một nghiệm đơn trị',
+        problem: 'Xét φ = C r² (hệ thức độc lập góc). Tính σrr, σθθ, τrθ; giải thích kết quả và kiểm tra cân bằng.',
+        solution: [
+          { t: 'p', x: 'φ,r = 2Cr; φ,rr = 2C; φ,θ = 0; φ,θθ = 0; φ,rθ = 0.' },
+          { t: 'math', tex: '\\sigma_{rr} = \\frac{1}{r}(2Cr) = 2C, \\quad \\sigma_{\\theta\\theta} = 2C, \\quad \\tau_{r\\theta} = 0', display: true },
+          { t: 'p', x: 'Đây là ứng suất hydrostatic (áp suất đều) 2C; cân bằng radial: ∂σrr/∂r = 0 và σrr = σθθ nên số hạng 1/r triệt tiêu. Nếu C > 0, đây là ứng suất nén/ kéo tùy quy ước; cần nêu dấu.' },
+        ],
+        result: 'σrr = σθθ = 2C, τrθ = 0; hydrostatic, cân bằng.',
+      },
+      { t: 'callout', tone: 'warn', title: 'Lỗi thường gặp', x: '(1) Dùng n=0 nghiệm log/r² âm mà không kiểm tra gốc. (2) Áp điều kiện σrθ=0 trên cả đường tròn khi thực tế chỉ có tải tại một vị trí. (3) Quên đổi dấu khi chuyển từ σrr, σθθ sang σx, σy. (4) Coi mọi r^n cos nθ đều hợp lệ; cần kiểm tra tính đơn trị và điều kiện biên.' },
+      { t: 'exids', ids: ['ex-6-5', 'ex-6-6', 'ex-6-7'] },
+      { t: 'formulaIds', ids: ['polar-airie', 'polar-biharmonic', 'polar-equilibrium'] },
+      { t: 'p', x: 'Tóm lại: nghiệm polar được chọn theo đối xứng và điều kiện biên; kiểm tra tại gốc và chuyển đổi cơ sở là bắt buộc. Chương 7 chuyển sang tấm mỏng, nơi phương trình bậc bốn và điều kiện biên phẳng/ kẹp đóng vai trò chính.' },
+    ],
+    formulaIds: ['polar-airie', 'polar-biharmonic', 'polar-equilibrium'],
+    exerciseIds: ['ex-6-5', 'ex-6-6', 'ex-6-7'],
+    keyTakeaways: [
+      'Nghiệm r^n cos/sin nθ thỏa biharmonic; n=0 cần log/r² cẩn thận.',
+      'Điều kiện biên tròn xác định hằng số; kiểm tra r=0.',
+      'So sánh polar/Descartes bằng công thức cơ sở.',
+    ],
+    references: [
+      { author: 'BK Study Library', title: 'Lý thuyết đàn hồi — Chương 6: Bài toán phẳng trong hệ tọa độ cực (AS2011)', year: 2026, url: 'https://bk-study-library.github.io/hcmut-library/mon/ly-thuyet-dan-hoi/', kind: 'hcmut' },
+      { author: 'S. Timoshenko, J. N. Goodier', title: 'Theory of Elasticity', year: 1970, locator: 'Ch. 6', kind: 'textbook' },
+    ],
+  },
+  {
+    id: 'ch7-1',
+    chapterId: 'ch7',
+    title: 'Lý thuyết tấm mỏng Kirchhoff: giả thiết, động học và điều kiện biên',
+    titleEn: 'Kirchhoff thin-plate theory: assumptions, kinematics, and BCs',
+    summary:
+      'Đặt nền cho tấm mỏng: giả thiết mặt dọc cắt phẳng/vuông góc, động học w(x,y), độ cứng uốn D, phương trình bậc bốn, ứng suất mômen và các điều kiện biên kẹp/phẳng/tự do.',
+    minutes: 50,
+    objectives: [
+      'Giải thích các giả thiết Kirchhoff và giới hạn ứng dụng.',
+      'Rút ra các thành phần biến dạng từ w(x,y).',
+      'Tính D và viết phương trình D∇⁴w = q với quy ước dấu.',
+      'Viết điều kiện biên cho kẹp, phẳng, tự do; phân biệt w và Mnn.',
+    ],
+    prerequisites: ['Chương 4: Hooke 2D/3D, năng lượng', 'Chương 5: biharmonic'],
+    content: [
+      {
+        t: 'p',
+        x: 'Tấm mỏng là kết cấu có kích thước lớn trong mặt phẳng so với độ dày h. Kirchhoff giả thiết các mặt dọc cắt vẫn phẳng và vuông góc với mặt trung bình sau khi uốn; mặt trung bình không co giãn khi uốn. Do đó chuyển vị phụ thuộc chỉ x, y (và z tuyến tính qua w).',
+      },
+      { t: 'math', tex: 'u = -z\\frac{\\partial w}{\\partial x}, \\quad v = -z\\frac{\\partial w}{\\partial y}, \\quad w = w(x,y)', display: true, caption: 'Động học Kirchhoff.' },
+      {
+        t: 'p',
+        x: 'Từ đây, các thành phần biến dạng trên mặt z là',
+      },
+      { t: 'math', tex: '\\varepsilon_x = -z\\frac{\\partial^2 w}{\\partial x^2}, \\quad \\varepsilon_y = -z\\frac{\\partial^2 w}{\\partial y^2}, \\quad \\gamma_{xy} = -z\\frac{\\partial^2 w}{\\partial x\\partial y}', display: true, caption: 'Biến dạng tấm Kirchhoff.' },
+      {
+        t: 'p',
+        x: 'Với vật liệu đồng chất đẳng hướng và phẳng nén (σz = τxz = τyz ≈ 0), mật độ năng lượng uốn cho độ cứng',
+      },
+      { t: 'math', tex: 'D = \\frac{Eh^3}{12(1-\\nu^2)}', display: true, caption: 'Độ cứng uốn trụ.' },
+      { t: 'math', tex: 'D\\nabla^4 w = q', display: true, caption: 'Phương trình Kirchhoff; w và q cùng chiều dương.' },
+      {
+        t: 'p',
+        x: 'Ứng suất mômen trên mặt trung bình (và phân bố theo z) là',
+      },
+      { t: 'math', tex: 'M_x = -D\\left(w_{,xx}+\\nu w_{,yy}\\right), \\quad M_y = -D\\left(w_{,yy}+\\nu w_{,xx}\\right), \\quad M_{xy} = -D(1-\\nu)w_{,xy}', display: true, caption: 'Mômen uốn.' },
+      {
+        t: 'p',
+        x: 'Điều kiện biên phụ thuộc chế độ hỗ trợ. Kẹp: w = 0 và ∂w/∂n = 0. Phẳng (simply supported): w = 0 và Mnn = 0. Tự do: Mnn = 0 và Vnn = 0. Ở các góc, có thể có điều kiện góc; cần đọc đề bài. Mnn là mômen pháp tuyến, không phải tổng lực.',
+      },
+      { t: 'math', tex: '\\text{Kẹp: } w=0, \\; w_{,n}=0; \\quad \\text{Phẳng: } w=0, \\; M_{nn}=0; \\quad \\text{Tự do: } M_{nn}=0, \\; V_{nn}=0', display: true, caption: 'Điều kiện biên tấm mỏng.' },
+      {
+        t: 'example',
+        title: 'Ví dụ 7.1 — Tấm dạng thanh đơn chống phẳng',
+        problem: 'Một tấm rộng r (r → ∞) như thanh thanh nguyên khối, chịu tải đều q, dài L, E = 200 GPa, ν = 0.3, h = 0.1 m, q = 10 kN/m². Tính D, độ võng cực đại và mômen tại giữa cho điều kiện chống phẳng.',
+        solution: [
+          { t: 'p', x: 'D = Eh³/[12(1-ν²)] = 200×10⁹×10⁻³/[12×0.91] = 200×10⁶/10.92 ≈ 18.31×10⁶ N·m.' },
+          { t: 'p', x: 'Với thanh chống phẳng chịu tải đều, w_max = 5qL⁴/(384D). V = 10×10³ N/m², L = 2 m: 5×10×10³×16/(384×18.31×10⁶) = 800×10³/(7.03×10⁹) ≈ 1.14×10⁻⁴ m ≈ 0.114 mm.' },
+          { t: 'math', tex: 'M_{\\text{mid}} = \\frac{qL^2}{8} = \\frac{10\\times10^3\\times4}{8} = 5000 \\ \\text{N\\cdot m/m}', display: true },
+          { t: 'callout', tone: 'info', title: 'Giới hạn mô hình', x: 'Tấm rộng (r → ∞) giảm gần thanh; nếu rộng hữu hạn và chịu tải không đều, cần giải tấm 2D. Đây là ví dụ minh họa công thức, không thay thế bài toán tấm đầy đủ.' },
+        ],
+        result: 'D ≈ 18.31 MN·m; w_max ≈ 0.114 mm; M_mid = 5000 N·m/m.',
+      },
+      { t: 'exids', ids: ['ex-7-1', 'ex-7-2', 'ex-7-3', 'ex-7-4', 'ex-7-5'] },
+      { t: 'formulaIds', ids: ['kirchhoff-assumptions', 'plate-kinematics', 'plate-D', 'plate-equation', 'plate-stresses', 'boundary-plate'] },
+      { t: 'p', x: 'Tóm lại: Kirchhoff biến bài toán 3D thành w(x,y); D gộp E, ν, h; phương trình bậc bốn; điều kiện biên xác nghiệm. Chương 7.2 đưa giải pháp Navier cho tấm chữ nhật.' },
+    ],
+    formulaIds: ['kirchhoff-assumptions', 'plate-kinematics', 'plate-D', 'plate-equation', 'plate-stresses', 'boundary-plate'],
+    exerciseIds: ['ex-7-1', 'ex-7-2', 'ex-7-3', 'ex-7-4', 'ex-7-5'],
+    keyTakeaways: [
+      'Giả thiết mặt dọc phẳng/vuông góc; w độc lập z.',
+      'D = Eh³/[12(1-ν²)]; D∇⁴w = q.',
+      'Kẹp: w=w,n=0; phẳng: w=0, Mnn=0; tự do: Mnn=Vnn=0.',
+    ],
+    references: [
+      { author: 'BK Study Library', title: 'Lý thuyết đàn hồi — Chương 7: Bài toán tấm mỏng chịu uốn (AS2011)', year: 2026, url: 'https://bk-study-library.github.io/hcmut-library/mon/ly-thuyet-dan-hoi/', kind: 'hcmut' },
+      { author: 'L. S. Reddy', title: 'Theory and Analysis of Elastic Plates', year: 2006, kind: 'textbook' },
+    ],
+  },
+  {
+    id: 'ch7-2',
+    chapterId: 'ch7',
+    title: 'Giải pháp Navier cho tấm chữ nhật và kiểm chứng',
+    titleEn: 'Navier solution for a rectangular plate and verification',
+    summary:
+      'Trình bày giải pháp Fourier/Navier cho tấm chữ nhật bốn cạnh chống phẳng chịu tải đều; kiểm tra điều kiện biên và so sánh với công thức đặc biệt vuông. Kết nối với bài kiểm chứng số/analytic.',
+    minutes: 45,
+    objectives: [
+      'Viết giải pháp Navier và điều kiện hội tụ/đạo hàm.',
+      'Tính độ võng tại tâm cho tấm vuông bằng hằng số α.',
+      'Kiểm tra điều kiện phẳng trên bốn cạnh và tính D.',
+      'Giải thích giới hạn của giải pháp đều/phẳng và khi cần số liệu khác.',
+    ],
+    prerequisites: ['Chương 7.1', 'Đọc chuỗi Fourier, đạo hàm bậc bốn'],
+    content: [
+      {
+        t: 'p',
+        x: 'Với tấm chữ nhật L × a, bốn cạnh chống phẳng, tải đều q, giải pháp Navier dạng',
+      },
+      { t: 'math', tex: 'w(x,y) = \\frac{16q}{\\pi^6 D}\\sum_{m,n\\ \\text{odd}} \\frac{\\sin\\frac{m\\pi x}{L}\\sin\\frac{n\\pi y}{a}}{mn\\left(\\frac{m^2}{L^2}+\\frac{n^2}{a^2}\\right)^2}', display: true, caption: 'Giải pháp Navier; m, n lẻ.' },
+      {
+        t: 'p',
+        x: 'Chuỗi này thỏa w=0 trên bốn cạnh (sin) và Mnn=0 nhờ dạng sin bậc hai/ bậc ba; việc kiểm tra chặt cần đạo hàm bậc bốn và điều kiện biên. Tại tâm tấm vuông L=a, tổng có thể gom thành hằng số α: w_max = α q a⁴/D, với α ≈ 0.00406 cho tấm vuông chống phẳng chịu tải đều. Giá trị α phụ thuộc tỉ lệ cạnh; không dùng lại cho tấm chữ nhật khác.',
+      },
+      {
+        t: 'example',
+        title: 'Ví dụ 7.2 — Tấm vuông chống phẳng',
+        problem: 'Tấm vuông a = 0.5 m, q = 10 kPa, E = 200 GPa, ν = 0.3, h = 0.05 m, bốn cạnh chống phẳng, tải đều. Tính D, w_max bằng α = 0.00406, và so sánh với ước lượng sơ cấp.',
+        solution: [
+          { t: 'p', x: 'D = 200×10⁹×(0.05)³/[12(1-0.09)] = 200×10⁹×1.25×10⁻⁴/10.92 = 25×10⁶/10.92 ≈ 2.29×10⁶ N·m.' },
+          { t: 'p', x: 'w_max = 0.00406×q a⁴/D = 0.00406×10×10³×(0.5)⁴/(2.29×10⁶). (0.5)⁴ = 0.0625; q a⁴ = 625; tử số = 2.5375; w_max ≈ 1.11×10⁻⁶ m ≈ 1.1 µm.' },
+          { t: 'callout', tone: 'info', title: 'Kiểm tra thứ nguyên', x: 'q [N/m²] × a⁴ [m⁴] / D [N·m] = m. Kết quả ~1 µm là hợp lý cho tấm mỏng chịu 10 kPa; nếu ra mm hoặc cm, lỗi đơn vị/D.' },
+        ],
+        result: 'D ≈ 2.29 MN·m; w_max ≈ 1.1 µm (α = 0.00406).',
+      },
+      { t: 'callout', tone: 'warn', title: 'Lỗi thường gặp', x: '(1) Dùng α cho tấm vuông cho tấm chữ nhật. (2) Quận (1-ν²) trong D. (3) Đổi q từ kPa sang Pa chưa đúng. (4) Coi chuỗi hội tụ nhanh ở mọi điểm; gần góc/điểm singular có thể cần nhiều số hạng. (5) Dùng w_max cho ứng suất mà không tính đạo hàm.' },
+      { t: 'exids', ids: ['ex-7-6', 'ex-7-7', 'ex-7-8', 'ex-7-9'] },
+      { t: 'formulaIds', ids: ['navier-plate', 'plate-D', 'plate-stresses', 'plate-energy'] },
+      { t: 'p', x: 'Tóm lại: Navier là công thức cho tấm chữ nhật chống phẳng, tải đều; α phụ thuộc hình dạng; kiểm tra đơn vị và điều kiện biên. Với tải/ điều kiện khác, cần dựng lại chuỗi hoặc dùng FEM/minh họa.' },
+    ],
+    formulaIds: ['navier-plate', 'plate-D', 'plate-stresses', 'plate-energy'],
+    exerciseIds: ['ex-7-6', 'ex-7-7', 'ex-7-8', 'ex-7-9'],
+    keyTakeaways: [
+      'Navier: 16q/(π⁶D) chuỗi sin, m,n lẻ.',
+      'w_max = α q a⁴/D; α vuông ≈ 0.00406.',
+      'Kiểm tra đơn vị m, điều kiện phẳng, giới hạn α theo tỉ lệ cạnh.',
+    ],
+    references: [
+      { author: 'BK Study Library', title: 'Lý thuyết đàn hồi — Chương 7: Bài toán tấm mỏng chịu uốn (AS2011)', year: 2026, url: 'https://bk-study-library.github.io/hcmut-library/mon/ly-thuyet-dan-hoi/', kind: 'hcmut' },
+      { author: 'L. S. Reddy', title: 'Theory and Analysis of Elastic Plates', year: 2006, locator: 'Ch. 4–5', kind: 'textbook' },
+    ],
+  },
+  {
+    id: 'ch8-1',
+    chapterId: 'ch8',
+    title: 'Tấm mỏng trong tọa độ trụ: phương trình, ứng suất và điều kiện biên',
+    titleEn: 'Cylindrical thin plates: equation, stresses, and boundary conditions',
+    summary:
+      'Mở rộng Kirchhoff sang tọa độ cực/trụ: phương trình D∇⁴w = q, các thành phần mômen radial/ngang/không gian, điều kiện biên kẹp/phẳng/tự do, và trường hợp trục đối xứng.',
+    minutes: 50,
+    objectives: [
+      'Viết toán tử Laplacian/ biharmonic trong cực cho w.',
+      'Tính Mr, Mθ, Mrθ từ w.',
+      'Viết điều kiện biên kẹp/phẳng/tự do trên r = a.',
+      'Xây dựng dạng nghiệm trục đối xứng và kiểm tra tại gốc.',
+    ],
+    prerequisites: ['Chương 7.1–7.2', 'Chương 6: tọa độ cực, biharmonic'],
+    content: [
+      {
+        t: 'p',
+        x: 'Với tấm trụ tròn mỏng, w = w(r,θ) và cùng giả thiết Kirchhoff. Phương trình vẫn là D∇⁴w = q, nhưng ∇⁴ là toán tử bậc bốn trong cực. Các ứng suất mômen có dạng',
+      },
+      { t: 'math', tex: 'M_r = -D\\left(w_{,rr}+\\nu\\frac{1}{r}w_{,r}+\\nu\\frac{1}{r^2}w_{,\\theta\\theta}+\\frac{\\nu}{r^2}w\\right), \\quad M_\\theta = -D\\left(\\frac{1}{r}\\frac{\\partial}{\\partial r}\\left(r\\frac{\\partial w}{\\partial r}\\right)+\\nu\\frac{1}{r^2}w_{,\\theta\\theta}+\\frac{\\nu}{r^2}w\\right)', display: true, caption: 'Mômen radial và ngang.' },
+      { t: 'math', tex: 'M_{r\\theta} = -D(1-\\nu)\\left(\\frac{1}{r}\\frac{\\partial^2 w}{\\partial r\\partial \\theta} - \\frac{1}{r^2}\\frac{\\partial w}{\\partial \\theta}\\right)', display: true, caption: 'Mômen cắt rθ.' },
+      {
+        t: 'p',
+        x: 'Điều kiện biên trên đường tròn r = a: kẹp w = 0, w,r = 0; phẳng w = 0, Mr = 0; tự do Mr = 0, Vr = 0. Với tấm có lỗ, áp thêm điều kiện tại r = b. Tại gốc r = 0, nghiệm phải hữu hạn/đồng biến; các nghiệm log/âm thường bị loại nếu không có tải điểm.',
+      },
+      { t: 'math', tex: '\\text{Kẹp: } w=0, \\; w_{,r}=0; \\quad \\text{Phẳng: } w=0, \\; M_r=0; \\quad \\text{Tự do: } M_r=0, \\; V_r=0', display: true, caption: 'Điều kiện biên tấm trụ.' },
+      {
+        t: 'p',
+        x: 'Với trường hợp trục đối xứng (không phụ thuộc θ), w = w(r) và toán tử biharmonic giảm thành dạng nhân tử bậc ba của r d/dr. Các nghiệm hữu hạn thường gồm r², hằng số, và các dạng log cần kiểm tra; tải/ điều kiện xác định hằng số.',
+      },
+      { t: 'math', tex: '\\nabla^4 w = \\frac{1}{r}\\frac{\\mathrm{d}}{\\mathrm{d}r}\\left[r\\frac{\\mathrm{d}}{\\mathrm{d}r}\\left(\\frac{1}{r}\\frac{\\mathrm{d}}{\\mathrm{d}r}\\left(r\\frac{\\mathrm{d}w}{\\mathrm{d}r}\\right)\\right)\\right]', display: true, caption: 'Biharmonic trục đối xứng.' },
+      {
+        t: 'example',
+        title: 'Ví dụ 8.1 — Tấm tròn kẹp chịu tải đều',
+        problem: 'Tấm tròn bán kính a = 0.25 m, q = 10 kPa, E = 200 GPa, ν = 0.3, h = 0.05 m, bề mặt kẹp, chịu tải đều. Dùng w = q(a²-r²)²/(64D) để tính w_max và Mr tại tâm.',
+        solution: [
+          { t: 'p', x: 'D ≈ 2.29×10⁶ N·m như ví dụ 7.2. w_max tại r=0: q a⁴/(64D) = 10×10³×(0.25)⁴/(64×2.29×10⁶). (0.25)⁴ = 0.003906; q a⁴ ≈ 39.06; tử/64D ≈ 39.06/146.6×10⁶ ≈ 2.67×10⁻⁷ m ≈ 0.27 µm.' },
+          { t: 'p', x: 'Mr tại tâm: từ công thức, w,rr(0) = -4q a²/(64D), (1/r)w,r(0) = -4q a²/(64D); tổng = -8q a²/(64D) = -q a²/(8D); Mr = -D×(tổng) = q a²/8 = 10×10³×0.0625/8 ≈ 78.1 N·m/m.' },
+          { t: 'callout', tone: 'info', title: 'Chế độ biên', x: 'Hình thức w ∝ (a²-r²)² thỏa w=0 và w,r=0 tại r=a, tức kẹp. Nếu đề bài là chống phẳng, dùng nghiệm chuỗi/khác; không dùng công thức này cho phẳng.' },
+        ],
+        result: 'w_max ≈ 0.27 µm; Mr(center) ≈ 78.1 N·m/m (kẹp).',
+      },
+      { t: 'exids', ids: ['ex-8-1', 'ex-8-2', 'ex-8-3', 'ex-8-4'] },
+      { t: 'formulaIds', ids: ['polar-plate-equation', 'polar-plate-stresses', 'polar-plate-boundary', 'axisymmetric-plate'] },
+      { t: 'p', x: 'Tóm lại: tấm trụ dùng cùng D∇⁴w = q nhưng cơ sở/đạo hàm khác; Mr, Mθ, Mrθ và điều kiện biên phải tính đúng; kiểm tra tại r=0. Chương 8.2 trình bày nghiệm/ kiểm chứng và các hạn chế.' },
+    ],
+    formulaIds: ['polar-plate-equation', 'polar-plate-stresses', 'polar-plate-boundary', 'axisymmetric-plate'],
+    exerciseIds: ['ex-8-1', 'ex-8-2', 'ex-8-3', 'ex-8-4'],
+    keyTakeaways: [
+      'Cùng D∇⁴w = q, nhưng Laplacian/đạo hàm trong cực.',
+      'Mr, Mθ, Mrθ có số hạng 1/r, 1/r²; không dùng công thức Descartes.',
+      'Kẹp/phẳng/tự do trên r=a; kiểm tra r=0.',
+    ],
+    references: [
+      { author: 'BK Study Library', title: 'Lý thuyết đàn hồi — Chương 8: Bài toán tấm mỏng chịu uốn trong tọa độ trụ (AS2011)', year: 2026, url: 'https://bk-study-library.github.io/hcmut-library/mon/ly-thuyet-dan-hoi/', kind: 'hcmut' },
+      { author: 'L. S. Reddy', title: 'Theory and Analysis of Elastic Plates', year: 2006, locator: 'Ch. 6–7', kind: 'textbook' },
+    ],
+  },
+  {
+    id: 'ch8-2',
+    chapterId: 'ch8',
+    title: 'Giải pháp tấm trụ, kiểm chứng và hạn chế',
+    titleEn: 'Cylindrical plate solutions, verification, and limitations',
+    summary:
+      'Kết hợp nghiệm trục đối xứng, điều kiện biên và kiểm chứng analytic/đơn vị; trình bày các hạn chế của lý thuyết mỏng và khi nào cần mô hình dày/ phi tuyến.',
+    minutes: 40,
+    objectives: [
+      'Xây dựng nghiệm trục đối xứng và xác định hằng số bằng điều kiện biên.',
+      'Kiểm tra ∇⁴w=0, điều kiện biên và đơn vị cho một ví dụ.',
+      'Phân biệt giới hạn lý thuyết mỏng với tấm dày/ biến dạng lớn.',
+      'Đề xuất hướng kiểm chứng/ mở rộng trong phạm vi môn học.',
+    ],
+    prerequisites: ['Chương 8.1', 'Chương 7.2: kiểm nghiệm/ chuỗi'],
+    content: [
+      {
+        t: 'p',
+        x: 'Với w = w(r), phương trình biharmonic trục đối xứng và các điều kiện biên xác định nghiệm. Cách làm: (1) viết dạng nghiệm chung; (2) áp w, w,r, Mr, Vr tại r=a và điều kiện hữu hạn tại r=0; (3) kiểm tra lại ∇⁴w=0 và đơn vị; (4) so sánh với nghiệm đặc biệt/ số nếu có.',
+      },
+      {
+        t: 'p',
+        x: 'Lý thuyết mỏng Kirchhoff chỉ đúng khi h/L nhỏ và biến dạng nhỏ. Khi h không nhỏ, biến dạng lớn, hoặc có hiệu ứng vận chuyển/ vật liệu phi tuyến, cần mô hình tấm dày (Mindlin) hoặc phi tuyến; đây là nội dung bổ trợ, không phải phần chính thức của 8 chương AS2011. Trong phạm vi môn học, tập trung vào điều kiện áp dụng và kiểm tra.',
+      },
+      {
+        t: 'example',
+        title: 'Ví dụ 8.2 — Kiểm tra một nghiệm trục đối xứng',
+        problem: 'Xét w = A r² (trục đối xứng). Tính ∇²w, ∇⁴w, và kiểm tra điều kiện w,r(0) hữu hạn. Giải thích vì sao w = A r² thỏa biharmonic nhưng chưa đủ để xác định nghiệm của một bài toán có tải.',
+        solution: [
+          { t: 'p', x: 'w,r = 2Ar; w,rr = 2A. ∇²w = w,rr + (1/r)w,r = 2A + 2A = 4A. ∇⁴w = ∇²(4A) = 0. w,r(0) = 0 hữu hạn.' },
+          { t: 'p', x: 'w = A r² là nghiệm biharmonic trục đối xứng (đồng độ với φ = C r² trong cực). Nếu có tải đều/ điều kiện biên, cần thêm nghiệm/ hằng số; chỉ w = Ar² chưa dùng được cho toàn bài toán.' },
+          { t: 'callout', tone: 'info', title: 'Hạn chế', x: 'Nghiệm r² có ứng suất mômen không đổi? Thực tế w,rr = 2A, (1/r)w,r = 2A, nên Mr, Mθ không đổi theo r; đây là trường hợp đặc biệt, không đại diện cho tải đều. Đừng suy rộng.' },
+        ],
+        result: '∇²w = 4A, ∇⁴w = 0, w,r(0)=0; w=Ar² là nghiệm biharmonic đặc biệt.',
+      },
+      { t: 'callout', tone: 'warn', title: 'Lỗi thường gặp', x: '(1) Dùng nghiệm kẹp cho bài toán phẳng. (2) Bỏ điều kiện hữu hạn tại gốc. (3) Kiểm tra w=0 nhưng không kiểm tra Mr/Vr. (4) Dùng h thay vì h³ trong D. (5) Coi lý thuyết mỏng đúng cho mọi tấm/ tải.' },
+      { t: 'exids', ids: ['ex-8-5', 'ex-8-6', 'ex-8-7'] },
+      { t: 'formulaIds', ids: ['polar-plate-equation', 'polar-plate-stresses', 'polar-plate-boundary', 'axisymmetric-plate'] },
+      { t: 'p', x: 'Tóm lại: nghiệm trục đối xứng + điều kiện biên + kiểm tra đơn vị/ổn định là bộ quy trình; lý thuyết mỏng có giới hạn rõ. Đây là điểm kết thúc chương 8 trong phạm vi tài liệu AS2011; nội dung nâng cao (Mindlin, phi tuyến) nên được ghi rõ là bổ trợ.' },
+    ],
+    formulaIds: ['polar-plate-equation', 'polar-plate-stresses', 'polar-plate-boundary', 'axisymmetric-plate'],
+    exerciseIds: ['ex-8-5', 'ex-8-6', 'ex-8-7'],
+    keyTakeaways: [
+      'Quy trình nghiệm trục đối xứng: dạng nghiệm → biên → kiểm tra.',
+      'Kiểm tra ∇⁴w, w,r(0), Mr/Vr và đơn vị.',
+      'Giới hạn mỏng; nâng cao là bổ trợ, không chính thức AS2011.',
+    ],
+    references: [
+      { author: 'BK Study Library', title: 'Lý thuyết đàn hồi — Chương 8: Bài toán tấm mỏng chịu uốn trong tọa độ trụ (AS2011)', year: 2026, url: 'https://bk-study-library.github.io/hcmut-library/mon/ly-thuyet-dan-hoi/', kind: 'hcmut' },
+      { author: 'L. S. Reddy', title: 'Theory and Analysis of Elastic Plates', year: 2006, locator: 'Ch. 6–7', kind: 'textbook' },
+    ],
+  },
+];

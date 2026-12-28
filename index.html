@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b5fff" />
+    <meta
+      name="description"
+      content="Mechanics of Elasticity — nền tảng học tập Lý thuyết đàn hồi AS2011 tại HCMUT: bài giảng, bài tập, thi thử, công cụ tính và minh họa FEM 1D."
+    />
+    <title>Mechanics of Elasticity — Lý thuyết đàn hồi AS2011</title>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('mechanics-elasticity-state-v1');
+          var theme = 'light';
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.settings && parsed.settings.theme) theme = parsed.settings.theme;
+          }
+          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches && !raw) {
+            theme = 'dark';
+          }
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
