@@ -11,8 +11,6 @@
 
 | Chương | Bài học | Nội dung Core chính |
 |---|---|---|
-| Chương | Bài học | Nội dung Core chính |
-|---|---|---|
 | Ch.1 | Ký hiệu chỉ số, quy tắc Einstein và tensor cơ bản | Chỉ số tự do/lặp, quy ước Einstein, Kronecker, Levi-Civita, tích tensor, phân rã đối xứng và phản đối xứng. |
 | Ch.2 | Quan hệ giữa biến dạng và chuyển vị | Chuyển vị, gradien biến dạng, biến dạng nhỏ, biến dạng kỹ thuật, điều kiện tương thích, plane stress/plane strain. |
 | Ch.3 | Ứng suất và sự cân bằng cơ học | Tensor ứng suất Cauchy, lực mặt, cân bằng, điều kiện biên, ứng suất chính, bất biến, vòng tròn Mohr, cân bằng cực. |
