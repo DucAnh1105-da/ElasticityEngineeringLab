@@ -28,14 +28,14 @@ export const CHAPTERS: Chapter[] = [
     title: 'Quan hệ giữa biến dạng và chuyển vị',
     titleEn: 'Strain–displacement relations',
     summary:
-      'Định nghĩa chuyển vị, biến dạng nhỏ và tensor biến dạng; liên hệ giữa tốc độ/gian đoạn chuyển vị với các thành phần biến dạng, kể cả thành phần gãy. Nêu điều kiện tính nhất quán và phân biệt phẳng nén chéo với trạng thái phẳng nói chung.',
+      'Định nghĩa chuyển vị, biến dạng nhỏ và tensor biến dạng; liên hệ giữa tốc độ/gian đoạn chuyển vị với các thành phần biến dạng, kể cả thành phần gãy. Nêu điều kiện tính nhất quán và phân biệt biến dạng phẳng với trạng thái phẳng nói chung.',
     lessons: ['ch2-1'],
     prerequisites: ['Chương 1: ký hiệu chỉ số và đạo hàm vector', 'Đạo hàm riêng, đạo hàm bậc hai'],
     keyFormulaIds: ['deformation-gradient', 'small-strain', 'rigid-motion', 'compatibility', 'plane-strain-def'],
     commonMistakes: [
       'Dùng γxy như thể là một thành phần tensor trong công thức tính nhất quán.',
       'Bỏ điếu 1/2 khi định nghĩa εxy nhưng vẫn dùng γxy trong công thức Hooke.',
-      'Nhầm phẳng nén chéo (εz=0) với trạng thái phẳng nói chung (σz=0).',
+      'Nhầm biến dạng phẳng (εz=0) với trạng thái phẳng nói chung (σz=0).',
     ],
     goals: [
       'Tính tensor biến dạng từ trường chuyển vị và ngược lại trong các bài đơn giản.',
@@ -70,12 +70,12 @@ export const CHAPTERS: Chapter[] = [
     title: 'Ứng xử vật liệu đàn hồi tuyến tính',
     titleEn: 'Linear elastic material behavior',
     summary:
-      'Đặc trưng vật liệu, quy tắc Hooke tổng quát và cho vật liệu đồng chất đẳng hướng; hệ số Lamé, môđun; các dạng 3D, phẳng nén và phẳng nén chéo; năng lượng biến dạng và mật độ năng lượng. Đây là cầu nối giữa cơ học biến dạng và các bài toán giải trong chương 5–8.',
+      'Đặc trưng vật liệu, quy tắc Hooke tổng quát và cho vật liệu đồng chất đẳng hướng; hệ số Lamé, môđun; các dạng 3D, ứng suất phẳng và biến dạng phẳng; năng lượng biến dạng và mật độ năng lượng. Đây là cầu nối giữa cơ học biến dạng và các bài toán giải trong chương 5–8.',
     lessons: ['ch4-1', 'ch4-2'],
     prerequisites: ['Chương 2–3: biến dạng và ứng suất', 'Đại số ma trận, giá trị riêng'],
     keyFormulaIds: ['hooke-general', 'hooke-21', 'iso-3d', 'lame-constants', 'plane-stress-hooke', 'plane-strain-hooke', 'energy-density', 'total-energy'],
     commonMistakes: [
-      'Dùng E, ν cho phẳng nén chéo như phẳng nén mà không đổi E′, ν′.',
+      'Dùng E, ν cho biến dạng phẳng như ứng suất phẳng mà không đổi E′, ν′.',
       'Nhầm thành phần εxy tensor với γxy kĩ thuật khi tính năng lượng.',
       'Quên rằng λ có thể âm hoặc rất lớn khi ν gần 1/2 và kiểm tra điều kiện vật lý.',
     ],
@@ -98,7 +98,7 @@ export const CHAPTERS: Chapter[] = [
     commonMistakes: [
       'Dùng sai dấu trong τxy = -∂²φ/∂x∂y.',
       'Không kiểm tra tính đối xứng/tính xác định của nghiệm sau khi áp điều kiện biên.',
-      'Nhầm điều kiện ứng suất phẳng với điều kiện chuyển vị phẳng nén chéo.',
+      'Nhầm điều kiện ứng suất phẳng với điều kiện chuyển vị biến dạng phẳng.',
     ],
     goals: [
       'Dựng hàm Airy từ các nghiệm biharmonic đơn giản.',
