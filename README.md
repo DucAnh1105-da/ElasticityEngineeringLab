@@ -60,10 +60,9 @@ Toàn bộ dữ liệu nằm dưới key `mechanics-elasticity-state-v1` trong `
 
 ## Kiểm chứng
 
-- Build production thành công; `tsc --noEmit` sạch.
-- 34 test Vitest qua 8 file, gồm constitutive, matrix, math, FEM 1D, scoring, storage, progress.
-- Kiểm tra tay trên `vite preview`: dashboard, bài học + đánh dấu hoàn thành, luyện tập chấm điểm, thi nộp bài, công thức/tensor, FEM 1D (tải đầu so với PL/EA), tìm kiếm `?q=Hooke`, trang mã, phòng học (số lượt/độ chính xác bao gồm đề), dark mode và responsive 390 px không tràn ngang.
-- Lưu ý: đây là kiểm tra tay/E2E bằng trình duyệt, không phải suite E2E tự động đầy đủ; xem `docs/TESTING.md`.
+- Bộ kiểm thử Vitest hiện có 36 test qua 8 file, gồm constitutive, matrix, math, FEM 1D, scoring, storage và progress. Đã bổ sung regression tests cho giá trị tham chiếu Plane Stress/Plane Strain, nghiệm FEM với gối cố định bên trong và so khớp từ khóa theo cụm từ.
+- Các lần build/typecheck và kiểm tra giao diện được ghi nhận trước đợt academic audit; **chưa chạy lại** sau các commit sửa học thuật hiện tại. Trước khi phát hành cần chạy `npm test`, `npm run build` và `npm run typecheck` trên môi trường Node.js.
+- Kiểm tra tay/E2E bằng trình duyệt không thay thế suite E2E tự động đầy đủ; xem `docs/TESTING.md`.
 
 ## Triển khai
 
