@@ -129,6 +129,7 @@ export interface PlaneStrainFromStressInputs {
 export interface PlaneStrainFromStressOutputs {
   epsilon: [number, number, number];
   epsilonZ: number;
+  sigmaZ: number;
 }
 
 export function planeStrainFromStress({ sx, sy, txy }: PlaneStrainFromStressInputs, E: number, nu: number): PlaneStrainFromStressOutputs {
