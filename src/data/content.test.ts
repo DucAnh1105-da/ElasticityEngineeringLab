@@ -54,6 +54,21 @@ describe('content integrity', () => {
     expect(failures).toEqual([]);
   });
 
+  it('uses dimensionally correct reference values for plane-state exercises', () => {
+    const planeStress = getQuestion('ex-4-1');
+    expect(planeStress?.prompt).toContain('(MPa)');
+    expect(planeStress?.answer).toBe('37.36');
+
+    const effectiveModulus = getQuestion('ex-4-6');
+    expect(effectiveModulus?.answer).toBe('230.77');
+
+    const planeStrain = getQuestion('ex-4-10');
+    expect(planeStrain?.prompt).toContain('E′ = 230.77 GPa');
+    expect(planeStrain?.prompt).toContain('ν′ = 0.42857');
+    expect(planeStrain?.prompt).toContain('(MPa)');
+    expect(planeStrain?.answer).toBe('22.21');
+  });
+
   it('covers all eight chapters and a range of types/difficulties', () => {
     const byChapter = new Map<string, number>();
     const types = new Set<string>();
