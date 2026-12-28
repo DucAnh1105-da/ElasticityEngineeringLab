@@ -128,7 +128,7 @@ export function solveFem1D(model: BarModel): Fem1DResult {
 
   const exactAtNodes = model.nodes.map((x) => {
     if (model.loadCase === 'tip') {
-      return ((model.tipLoad ?? 0) * (x - model.nodes[model.fixedNode])) / (model.E * model.A);
+      return x < model.nodes[model.fixedNode] ? 0 : ((model.tipLoad ?? 0) * (x - model.nodes[model.fixedNode])) / (model.E * model.A);
     }
     const p = model.distributedLoad ?? 0;
     const primitive = (position: number) => model.length * position - (position * position) / 2;\n    return (p / (model.E * model.A)) * (primitive(x) - primitive(model.nodes[model.fixedNode]));
