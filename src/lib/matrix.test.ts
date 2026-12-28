@@ -32,7 +32,6 @@ describe('linear solver', () => {
     expect(ry).toBeCloseTo(x0 + 3 * x1 + x2 - 2, 12);
     expect(rz).toBeCloseTo(2 * x0 + x1 + 2 * x2 - 3, 12);
     // Check by direct substitution.
-    const [x0, x1, x2] = r.x;
     expect(2 * x1 + x2).toBeCloseTo(1, 10);
     expect(x0 + 3 * x1 + x2).toBeCloseTo(2, 10);
     expect(2 * x0 + x1 + 2 * x2).toBeCloseTo(3, 10);
