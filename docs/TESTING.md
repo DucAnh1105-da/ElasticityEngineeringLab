@@ -6,7 +6,7 @@
 npm ci
 npm run build          # tsc -b && vite build
 npx tsc --noEmit       # typecheck
-npm test               # vitest run (36 tests, 8 files)
+npm test               # vitest run (37 tests, 8 files)
 npm run preview        # bản build tại http://localhost:4173
 ```
 
@@ -19,7 +19,7 @@ npm run preview        # bản build tại http://localhost:4173
 - `storage.test.ts`: sanitize, export/import, cập nhật state.
 - `progress.test.ts`: tổng lượt trả lời (practice + exam), accuracy practice vs overall.
 
-Bộ test đã được mở rộng lên 36 test. Trạng thái pass 34/34 là kết quả ghi nhận trước đợt academic audit; chưa chạy lại 36 test sau các thay đổi hiện tại. Cần thực thi `npm ci`, `npm test`, `npm run build` và `npx tsc --noEmit` trước khi phát hành.
+Bộ test đã được mở rộng lên 37 test. Trạng thái pass 34/34 là kết quả ghi nhận trước đợt academic audit; chưa chạy lại 37 test sau các thay đổi hiện tại. Cần thực thi `npm ci`, `npm test`, `npm run build` và `npx tsc --noEmit` trước khi phát hành.
 
 ## Kiểm tra tay đã thực hiện (vite preview)
 
