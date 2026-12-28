@@ -35,7 +35,8 @@ describe('isotropic constitutive laws', () => {
     expect(back.epsilon[0]).toBeCloseTo(strain.ex, 14);
     expect(back.epsilon[1]).toBeCloseTo(strain.ey, 14);
     expect(back.epsilon[2]).toBeCloseTo(strain.gxy, 14);
-    expect(ps.sigmaZ).toBe(0);\n    expect(ps.sigma[0]).toBeCloseTo(37.362637363e6, 3);\n    expect(ps.sigma[1]).toBeCloseTo(-8.791208791e6, 3);\n    expect(ps.sigma[2]).toBeCloseTo(3.846153846e6, 3);
+    expect(ps.sigmaZ).toBe(0);
+    expect(ps.sigma[0]).toBeCloseTo(37.362637363e6, 3);\n    expect(ps.sigma[1]).toBeCloseTo(-8.791208791e6, 3);\n    expect(ps.sigma[2]).toBeCloseTo(3.846153846e6, 3);
 
     const pe = planeStrainFromStrain(strain, E, nu);
     const backPe = planeStrainFromStress({ sx: pe.sigma[0], sy: pe.sigma[1], txy: pe.sigma[2] }, E, nu);
