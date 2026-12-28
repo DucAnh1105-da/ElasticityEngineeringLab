@@ -26,6 +26,11 @@ describe('linear solver', () => {
     );
     expect(r.pivoted).toBe(true);
     expect(r.residualNorm).toBeLessThan(1e-12);
+    const [rx, ry, rz] = r.residual;
+    const [x0, x1, x2] = r.x;
+    expect(rx).toBeCloseTo(2 * x0 + x1 - 1, 12);
+    expect(ry).toBeCloseTo(x0 + 3 * x1 + x2 - 2, 12);
+    expect(rz).toBeCloseTo(2 * x0 + x1 + 2 * x2 - 3, 12);
     // Check by direct substitution.
     const [x0, x1, x2] = r.x;
     expect(2 * x1 + x2).toBeCloseTo(1, 10);
