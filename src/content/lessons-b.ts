@@ -129,7 +129,7 @@ export const LESSONS_B: Lesson[] = [
           { t: 'p', x: 'σz từ Hooke 3D: σz = λ(εx+εy), với λ = Eν/[(1+ν)(1-2ν)] = 210×0.3/(1.3×0.4) = 121.15 GPa. εx+εy = 50×10⁻⁶, nên σz ≈ 6.06 MPa. Đây là ứng suất dọc không có biến dạng dọc.' },
           { t: 'callout', tone: 'warn', title: 'Không đồng nhất hai trạng thái', x: 'Cùng εx, εy nhưng σx, σy khác nhau giữa phẳng nén và phẳng nén chéo; σz chỉ xuất hiện trong phẳng nén chéo. Khi chọn mô hình, phải nêu rõ ràng buộc.' },
         ],
-        result: 'Phẳng nén: σx ≈ 19.62 GPa, σy ≈ -4.62 GPa. Phẳng nén chéo: σx ≈ 22.21 MPa, σy ≈ -2.02 MPa, σz ≈ 6.06 GPa.',
+        result: 'Phẳng nén: σx ≈ 19.62 MPa, σy ≈ -4.62 MPa. Phẳng nén chéo: σx ≈ 22.21 MPa, σy ≈ -2.02 MPa, σz ≈ 6.06 MPa.',
       },
       { t: 'exids', ids: ['ex-4-6', 'ex-4-7', 'ex-4-8', 'ex-4-9', 'ex-4-10'] },
       { t: 'formulaIds', ids: ['plane-stress-hooke', 'plane-strain-hooke', 'energy-density', 'total-energy', 'lame-constants'] },
