@@ -125,11 +125,11 @@ export const LESSONS_B: Lesson[] = [
         problem: 'E = 210 GPa, ν = 0.3. Cho εx = 100×10⁻⁶, εy = -50×10⁻⁶, γxy = 0. (a) Xác định σx, σy trong phẳng nén. (b) Xác định σx, σy, σz trong phẳng nén chéo.',
         solution: [
           { t: 'p', x: '(a) Phẳng nén: factor = E/(1-ν²) = 210/0.91 = 230.77 GPa. σx = factor(100 + 0.3(-50))×10⁻⁶ = 230.77×85×10⁻⁶ GPa = 19.62 MPa; σy = factor(-50 + 0.3×100) = 230.77×(-20)×10⁻⁶ = -4.62 MPa.' },
-          { t: 'p', x: '(b) Phẳng nén chéo: E′ = 210/0.91 = 230.77 GPa; ν′ = 0.3/0.7 = 0.42857. factor′ = E′/(1-ν′²) = 280.22 GPa. σx = 280.22×(100-21.43)×10⁻⁶ = 22.02 MPa; σy = 280.22×(-50+42.86)×10⁻⁶ = -2.00 MPa.' },
+          { t: 'p', x: '(b) Phẳng nén chéo: E′ = 210/0.91 = 230.77 GPa; ν′ = 0.3/0.7 = 0.42857. factor′ = E′/(1-ν′²) = 282.69 GPa. σx = 282.69×(100-21.43)×10⁻⁶ = 22.21 MPa; σy = 282.69×(-50+42.86)×10⁻⁶ = -2.02 MPa.' },
           { t: 'p', x: 'σz từ Hooke 3D: σz = λ(εx+εy), với λ = Eν/[(1+ν)(1-2ν)] = 210×0.3/(1.3×0.4) = 121.15 GPa. εx+εy = 50×10⁻⁶, nên σz ≈ 6.06 MPa. Đây là ứng suất dọc không có biến dạng dọc.' },
           { t: 'callout', tone: 'warn', title: 'Không đồng nhất hai trạng thái', x: 'Cùng εx, εy nhưng σx, σy khác nhau giữa phẳng nén và phẳng nén chéo; σz chỉ xuất hiện trong phẳng nén chéo. Khi chọn mô hình, phải nêu rõ ràng buộc.' },
         ],
-        result: 'Phẳng nén: σx ≈ 19.62 GPa, σy ≈ -4.62 GPa. Phẳng nén chéo: σx ≈ 22.02 MPa, σy ≈ -2.00 MPa, σz ≈ 6.06 GPa.',
+        result: 'Phẳng nén: σx ≈ 19.62 GPa, σy ≈ -4.62 GPa. Phẳng nén chéo: σx ≈ 22.21 MPa, σy ≈ -2.02 MPa, σz ≈ 6.06 GPa.',
       },
       { t: 'exids', ids: ['ex-4-6', 'ex-4-7', 'ex-4-8', 'ex-4-9', 'ex-4-10'] },
       { t: 'formulaIds', ids: ['plane-stress-hooke', 'plane-strain-hooke', 'energy-density', 'total-energy', 'lame-constants'] },
