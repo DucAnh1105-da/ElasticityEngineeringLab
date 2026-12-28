@@ -1,4 +1,4 @@
-import { Matrix3, zero3 } from './math';
+import { Matrix3 } from './math';
 
 export interface IsotropicConstants {
   E: number;
@@ -55,7 +55,7 @@ export interface PlaneStressOutputs {
  * εz = -ν/(E)(σx + σy). Engineering shear γxy is used for the in-plane input.
  */
 export function planeStressFromStrain({ ex, ey, gxy }: PlaneStressInputs, E: number, nu: number): PlaneStressOutputs {
-  const { mu, lambda } = isotropicLamé(E, nu);
+  const { mu } = isotropicLamé(E, nu);
   // Invert the 3D law with σz = 0: solve the 3x3 in-plane block.
   // σx = (E/(1-ν²))(εx + ν εy), σy = (E/(1-ν²))(εy + ν εx), τxy = G γxy.
   const factor = E / (1 - nu * nu);
@@ -79,21 +79,24 @@ export interface PlaneStrainOutputs {
 }
 
 /**
- * Plane strain: εz = γxz = γyz = 0. In-plane response is equivalent to an
- * isotropic material with E' = E(1-ν²)/(1+ν) and ν' = ν/(1+ν).
+ * Plane strain: εz = γxz = γyz = 0. The in-plane law can be written
+ * with E' = E/(1-ν²), ν' = ν/(1-ν). The out-of-plane stress is generally
+ * nonzero: σz = λ(εx + εy).
  */
 export function planeStrainFromStrain({ ex, ey, gxy }: PlaneStressInputs, E: number, nu: number): PlaneStrainOutputs {
-  const Eprime = (E * (1 - nu * nu)) / (1 + nu);
-  const nuprime = nu / (1 + nu);
+  const { lambda, mu } = isotropicLamé(E, nu);
+  const Eprime = E / (1 - nu * nu);
+  const nuprime = nu / (1 - nu);
   const factor = Eprime / (1 - nuprime * nuprime);
   const sx = factor * (ex + nuprime * ey);
   const sy = factor * (ey + nuprime * ex);
-  const txy = (E / (2 * (1 + nu))) * gxy;
+  const txy = mu * gxy;
+  const sz = lambda * (ex + ey);
   return {
     sigma: [sx, sy, txy],
     epsilon: [ex, ey, gxy],
     epsilonZ: 0,
-    sigmaZ: 0,
+    sigmaZ: sz,
   };
 }
 
@@ -129,13 +132,14 @@ export interface PlaneStrainFromStressOutputs {
 }
 
 export function planeStrainFromStress({ sx, sy, txy }: PlaneStrainFromStressInputs, E: number, nu: number): PlaneStrainFromStressOutputs {
-  const Eprime = (E * (1 - nu * nu)) / (1 + nu);
-  const nuprime = nu / (1 + nu);
-  const factor = 1 / Eprime;
-  const ex = factor * (sx - nuprime * sy);
-  const ey = factor * (sy - nuprime * sx);
-  const gxy = (2 * (1 + nu) * txy) / E;
-  return { epsilon: [ex, ey, gxy], epsilonZ: 0 };
+  const { mu } = isotropicLamé(E, nu);
+  const Eprime = E / (1 - nu * nu);
+  const nuprime = nu / (1 - nu);
+  const ex = (sx - nuprime * sy) / Eprime;
+  const ey = (sy - nuprime * sx) / Eprime;
+  const gxy = txy / mu;
+  const sz = nu * (sx + sy);
+  return { epsilon: [ex, ey, gxy], epsilonZ: 0, sigmaZ: sz };
 }
 
 /** Strain energy density for a full 3D state, in consistent units. */
