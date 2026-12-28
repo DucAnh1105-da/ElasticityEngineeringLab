@@ -11,16 +11,18 @@
 
 | Chương | Bài học | Nội dung Core chính |
 |---|---|---|
-| Ch.1 | Ký hiệu chỉ số, quy tắc Einstein và tensor cơ bản | Biến số, chỉ số trên/dưới, quy tắc Einstein, Kronecker, Levi-Civita, tích tensor, phép toán chỉ số. |
-| Ch.2 | Quan hệ giữa biến dạng và chuyển vị | Định nghĩa chuyển vị, biến dạng nhỏ, tensor biến dạng, thành phần gãy, điều kiện tính nhất quán, phẳng nén/chéo. |
-| Ch.3 | Ứng suất và sự cân bằng cơ học | Tensor ứng suất Cauchy, thành phần, cân bằng, điều kiện biên, tọa độ cực, stresses chính/Mohr (nội dung liên quan). |
-| Ch.4 | Đặc trưng vật liệu và quy tắc Hooke | Đặc trưng bậc hai, đơn vị, Hooke 3D/2D, hệ số hiệu dụng, năng lượng biến dạng, suy ra thành phần. |
-| Ch.5 | Bài toán phẳng trong hệ tọa độ Descartes | Phương trình cân bằng, điều kiện biên, hàm Airy, biện luận bài toán phẳng, kiểm tra tính nhất quán. |
-| Ch.6 | Bài toán phẳng trong hệ tọa độ cực | Đổi biến, phương trình phẳng cực, điều kiện biên, ví dụ/kiểm tra. |
-| Ch.7 | Bài toán 3D và các dạng bài toán | Mở rộng 3D, dạng bài toán, điều kiện biên, giới hạn 2D, quan điểm năng lượng (nếu có trong nguồn). |
-| Ch.8 | Năng lượng biến dạng, phân tích và FEM trong chương trình | Năng lượng, phương pháp biến phân/phần tử hữu hạn ở mức môn học, xây dựng K/F, điều kiện biên, giải, kiểm chứng. |
+| Chương | Bài học | Nội dung Core chính |
+|---|---|---|
+| Ch.1 | Ký hiệu chỉ số, quy tắc Einstein và tensor cơ bản | Chỉ số tự do/lặp, quy ước Einstein, Kronecker, Levi-Civita, tích tensor, phân rã đối xứng và phản đối xứng. |
+| Ch.2 | Quan hệ giữa biến dạng và chuyển vị | Chuyển vị, gradien biến dạng, biến dạng nhỏ, biến dạng kỹ thuật, điều kiện tương thích, plane stress/plane strain. |
+| Ch.3 | Ứng suất và sự cân bằng cơ học | Tensor ứng suất Cauchy, lực mặt, cân bằng, điều kiện biên, ứng suất chính, bất biến, vòng tròn Mohr, cân bằng cực. |
+| Ch.4 | Ứng xử vật liệu đàn hồi tuyến tính | Tensor đàn hồi, Hooke 3D, hệ số Lamé, plane stress/plane strain, năng lượng biến dạng và mật độ năng lượng. |
+| Ch.5 | Bài toán phẳng trong hệ tọa độ Descartes | Cân bằng, tương thích, hàm ứng suất Airy, phương trình biharmonic, nghiệm và điều kiện biên. |
+| Ch.6 | Bài toán phẳng trong hệ tọa độ cực | Biến đổi tọa độ, biến dạng và cân bằng cực, hàm Airy cực, phương trình biharmonic cực. |
+| Ch.7 | Bài toán tấm mỏng chịu uốn (Descartes) | Giả thiết Kirchhoff–Love, động học tấm, độ cứng uốn, phương trình tấm, điều kiện biên, mômen và nghiệm Navier. |
+| Ch.8 | Bài toán tấm mỏng chịu uốn (tọa độ cực/trụ) | Phương trình tấm trong tọa độ cực, mômen radial/vòng, điều kiện biên và nghiệm trục đối xứng. |
 
-> Danh sách bài/câu hỏi là dữ liệu thật của app (`src/content`, `src/data`); nếu chương trình chính thức thay đổi, cập nhật `content/lessons-*.ts` và `data/exercises-*.ts` cùng bảng này.
+> Danh sách bài/câu hỏi là dữ liệu thật của app (`src/content`, `src/data`); nếu chương trình chính thức thay đổi, cập nhật `src/content/chapters.ts`, `src/content/lessons-*.ts`, `src/content/formulas.ts` và dữ liệu bài tập tương ứng cùng bảng này.
 
 ## Prerequisite
 
@@ -32,12 +34,12 @@
 ## Supplementary (không thay thế Core)
 
 - Giới thiệu sâu hơn về FEM/giá trị riêng/phương thức toàn phương nếu ngoài phạm vi môn; trình bày ngắn, có mục đích và liên kết Ch.8.
-- Ví dụ Python/MATLAB cho FEM 1D để hiểu thuật toán; không phải solver CAE tổng quát.
+- Ví dụ Python/MATLAB cho FEM 1D để hiểu thuật toán; không phải nội dung cốt lõi được xác nhận của tám chương AS2011 và không phải solver CAE tổng quát.
 - Trực quan hóa Mohr/đường cong ứng suất–biến dạng để hỗ trợ học, không mở rộng sang yếu cầu/phi tuyến.
 
 ## Ngoài phạm vi (không triển khai)
 
-CFD, thiết kế máy, chẩn đoán ổ lăn, mô phỏng phi tuyến tổng quát, thư viện phần tử CAE quy mô lớn, FEM 3D/phi tuyến/tiếp xúc trong demonstrator.
+CFD, thiết kế máy, chẩn đoán ổ lăn, mô phỏng phi tuyến tổng quát, thư viện phần tử CAE quy mô lớn, FEM 3D/phi tuyến/tiếp xúc trong demonstrator. FEM 1D chỉ được giữ ở phần bổ trợ, không gán nhầm vào Chương 8.
 
 ## Cần xác minh
 
