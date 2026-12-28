@@ -105,8 +105,16 @@ function numericMatches(q: Question, input: string): boolean {
 function keywordMatches(q: Question, input: string): { matched: string[]; missing: string[] } {
   const required = (q.keywords ?? []).map(normalizeVN).filter(Boolean);
   const normalized = normalizeVN(input);
+  const matched = required.filter((keyword) => {
+    const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\function keywordMatches(q: Question, input: string): { matched: string[]; missing: string[] } {
+  const required = (q.keywords ?? []).map(normalizeVN).filter(Boolean);
+  const normalized = normalizeVN(input);
   const matched = required.filter((keyword) => normalized.includes(keyword));
   return { matched, missing: required.filter((keyword) => !normalized.includes(keyword)) };
+}');
+    return new RegExp('(?:^|\\s)' + escaped + '(?:$|\\s)').test(normalized);
+  });
+  return { matched, missing: required.filter((keyword) => !matched.includes(keyword)) };
 }
 
 export function gradeQuestion(q: Question, input: AnswerInput): GradeResult {
