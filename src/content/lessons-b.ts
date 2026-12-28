@@ -13,7 +13,7 @@ export const LESSONS_B: Lesson[] = [
       'Viết quan hệ σij = Cijkl εkl và giải thích các tính đối xứng của C.',
       'Đếm số hệ số cưỡng bức độc lập theo mức đối xứng vật liệu.',
       'Dùng Hooke 3D cho vật liệu đồng chất đẳng hướng, tính λ, μ, G, K.',
-      'Nhận biết trạng thái phẳng nén/phẳng nén chéo và viết các dạng Hooke tương ứng.',
+      'Nhận biết trạng thái ứng suất phẳng/biến dạng phẳng và viết các dạng Hooke tương ứng.',
     ],
     prerequisites: ['Chương 2–3: εij, σij, chỉ số', 'Đại số tensor, giá trị riêng'],
     content: [
@@ -44,13 +44,13 @@ export const LESSONS_B: Lesson[] = [
       { t: 'math', tex: '\\lambda = \\frac{E\\nu}{(1+\\nu)(1-2\\nu)}, \\quad \\mu = G = \\frac{E}{2(1+\\nu)}, \\quad K = \\lambda + \\frac{2}{3}\\mu', display: true, caption: 'Hệ số Lamé và môđun thử.' },
       {
         t: 'p',
-        x: 'Với trạng thái phẳng nén (plane stress), σz = τxz = τyz = 0. Phần trong mặt phẳng vẫn dùng công thức 3D với σz = 0; độ dày z co/giãn theo εz = -ν/E(σx + σy). Với phẳng nén chéo (plane strain), εz = γxz = γyz = 0; phần trong mặt phẳng tương đương một vật liệu với E′ = E/(1-ν²), ν′ = ν/(1-ν), nhưng σz ≠ 0 nhưng εz = 0 nên không đóng góp vào công biến dạng theo phương z.',
+        x: 'Với trạng thái ứng suất phẳng (plane stress), σz = τxz = τyz = 0. Phần trong mặt phẳng vẫn dùng công thức 3D với σz = 0; độ dày z co/giãn theo εz = -ν/E(σx + σy). Với biến dạng phẳng (plane strain), εz = γxz = γyz = 0; phần trong mặt phẳng tương đương một vật liệu với E′ = E/(1-ν²), ν′ = ν/(1-ν), nhưng σz ≠ 0 nhưng εz = 0 nên không đóng góp vào công biến dạng theo phương z.',
       },
-      { t: 'math', tex: 'E^\\prime = \\frac{E}{1-\\nu^2}, \\quad \\nu^\\prime = \\frac{\\nu}{1-\\nu}', display: true, caption: 'Hệ số hiệu dụng cho phẳng nén chéo.' },
+      { t: 'math', tex: 'E^\\prime = \\frac{E}{1-\\nu^2}, \\quad \\nu^\\prime = \\frac{\\nu}{1-\\nu}', display: true, caption: 'Hệ số hiệu dụng cho biến dạng phẳng.' },
       {
         t: 'example',
-        title: 'Ví dụ 4.1 — Hooke phẳng nén',
-        problem: 'Vật liệu E = 200 GPa, ν = 0.3; trạng thái phẳng nén với εx = 200×10⁻⁶, εy = -100×10⁻⁶, γxy = 50×10⁻⁶. Tính σx, σy, τxy, εz và mật độ năng lượng biến dạng.',
+        title: 'Ví dụ 4.1 — Hooke ứng suất phẳng',
+        problem: 'Vật liệu E = 200 GPa, ν = 0.3; trạng thái ứng suất phẳng với εx = 200×10⁻⁶, εy = -100×10⁻⁶, γxy = 50×10⁻⁶. Tính σx, σy, τxy, εz và mật độ năng lượng biến dạng.',
         solution: [
           { t: 'p', x: 'Dùng σx = E/(1-ν²)(εx + ν εy), σy = E/(1-ν²)(εy + ν εx), τxy = Gγxy, với G = E/[2(1+ν)].' },
           { t: 'math', tex: '\\frac{E}{1-\\nu^2} = \\frac{200\\times10^9}{0.91} \\approx 219.78\\times10^9 \\ \\text{Pa}', display: true },
@@ -65,7 +65,7 @@ export const LESSONS_B: Lesson[] = [
       },
       { t: 'exids', ids: ['ex-4-1', 'ex-4-2', 'ex-4-3', 'ex-4-4', 'ex-4-5'] },
       { t: 'formulaIds', ids: ['hooke-general', 'hooke-21', 'iso-3d', 'lame-constants', 'plane-stress-hooke'] },
-      { t: 'p', x: 'Tóm lại: Hooke tổng quát là σij = Cijkl εkl; vật liệu đồng chất đẳng hướng chỉ cần E, ν (hoặc λ, μ); phẳng nén/phẳng nén chéo là các ràng buộc bổ sung, không phải thay thế ngầm định Hooke.' },
+      { t: 'p', x: 'Tóm lại: Hooke tổng quát là σij = Cijkl εkl; vật liệu đồng chất đẳng hướng chỉ cần E, ν (hoặc λ, μ); ứng suất phẳng/biến dạng phẳng là các ràng buộc bổ sung, không phải thay thế ngầm định Hooke.' },
     ],
     formulaIds: ['hooke-general', 'hooke-21', 'iso-3d', 'lame-constants', 'plane-stress-hooke'],
     exerciseIds: ['ex-4-1', 'ex-4-2', 'ex-4-3', 'ex-4-4', 'ex-4-5'],
@@ -85,11 +85,11 @@ export const LESSONS_B: Lesson[] = [
     title: 'Hooke 3D, trạng thái phẳng và năng lượng biến dạng',
     titleEn: '3D Hooke, plane states, and strain energy',
     summary:
-      'Hoàn thiện mối liên hệ giữa Hooke 3D, phẳng nén và phẳng nén chéo; so sánh hệ số hiệu dụng; tính mật độ và tổng năng lượng biến dạng; kiểm tra tính nhất quán giữa các dạng công thức.',
+      'Hoàn thiện mối liên hệ giữa Hooke 3D, ứng suất phẳng và biến dạng phẳng; so sánh hệ số hiệu dụng; tính mật độ và tổng năng lượng biến dạng; kiểm tra tính nhất quán giữa các dạng công thức.',
     minutes: 40,
     objectives: [
       'Chuyển đổi giữa các môđun E, ν, λ, μ, G, K và nhận biết môđun nào dùng ở trạng thái nào.',
-      'Viết quan hệ Hooke cho phẳng nén/phẳng nén chéo từ Hooke 3D.',
+      'Viết quan hệ Hooke cho ứng suất phẳng/biến dạng phẳng từ Hooke 3D.',
       'Tính mật độ năng lượng w = 1/2 σij εij và tổng U = ∫w dV.',
       'Phát hiện lỗi phổ biến khi trộn γxy với εxy hoặc E với E′.',
     ],
@@ -101,14 +101,14 @@ export const LESSONS_B: Lesson[] = [
       },
       {
         t: 'p',
-        x: 'Với phẳng nén, σz = 0. Từ Hooke 3D, phần x-y là',
+        x: 'Với ứng suất phẳng, σz = 0. Từ Hooke 3D, phần x-y là',
       },
-      { t: 'math', tex: '\\sigma_x = \\frac{E}{1-\\nu^2}(\\varepsilon_x+\\nu\\varepsilon_y), \\quad \\sigma_y = \\frac{E}{1-\\nu^2}(\\varepsilon_y+\\nu\\varepsilon_x), \\quad \\tau_{xy} = G\\gamma_{xy}', display: true, caption: 'Hooke phẳng nén.' },
+      { t: 'math', tex: '\\sigma_x = \\frac{E}{1-\\nu^2}(\\varepsilon_x+\\nu\\varepsilon_y), \\quad \\sigma_y = \\frac{E}{1-\\nu^2}(\\varepsilon_y+\\nu\\varepsilon_x), \\quad \\tau_{xy} = G\\gamma_{xy}', display: true, caption: 'Hooke ứng suất phẳng.' },
       {
         t: 'p',
-        x: 'Với phẳng nén chéo, εz = 0. Có hai cách: (a) dùng Hooke 3D và giải σz từ điều kiện εz=0; (b) dùng E′, ν′ cho phần trong mặt phẳng. Cách (b) chỉ đúng cho các thành phần trong mặt phẳng; σz vẫn có thể lớn và cần tính riêng nếu cần.',
+        x: 'Với biến dạng phẳng, εz = 0. Có hai cách: (a) dùng Hooke 3D và giải σz từ điều kiện εz=0; (b) dùng E′, ν′ cho phần trong mặt phẳng. Cách (b) chỉ đúng cho các thành phần trong mặt phẳng; σz vẫn có thể lớn và cần tính riêng nếu cần.',
       },
-      { t: 'math', tex: '\\sigma_x = \\frac{E^\\prime}{1-\\nu^{\\prime2}}(\\varepsilon_x+\\nu^\\prime\\varepsilon_y), \\quad \\sigma_y = \\frac{E^\\prime}{1-\\nu^{\\prime2}}(\\varepsilon_y+\\nu^\\prime\\varepsilon_x), \\quad \\tau_{xy} = G\\gamma_{xy}', display: true, caption: 'Hooke phẳng nén chéo (phần trong mặt phẳng).' },
+      { t: 'math', tex: '\\sigma_x = \\frac{E^\\prime}{1-\\nu^{\\prime2}}(\\varepsilon_x+\\nu^\\prime\\varepsilon_y), \\quad \\sigma_y = \\frac{E^\\prime}{1-\\nu^{\\prime2}}(\\varepsilon_y+\\nu^\\prime\\varepsilon_x), \\quad \\tau_{xy} = G\\gamma_{xy}', display: true, caption: 'Hooke biến dạng phẳng (phần trong mặt phẳng).' },
       {
         t: 'p',
         x: 'Mật độ năng lượng biến dạng cho vật liệu tuyến tính là',
@@ -117,17 +117,17 @@ export const LESSONS_B: Lesson[] = [
       { t: 'math', tex: 'U = \\int_V w \\, dV', display: true, caption: 'Tổng năng lượng biến dạng.' },
       {
         t: 'p',
-        x: 'Đối với trạng thái phẳng, chỉ cần cộng các thành phần trong mặt phẳng nếu σz=0 (phẳng nén) hoặc εz=0 và σz không làm việc (phẳng nén chéo). Nếu dùng γxy kĩ thuật, số hạng cắt là 1/2 τxy γxy = 2μ εxy²; đừng nhân 2 hai lần.',
+        x: 'Đối với trạng thái phẳng, chỉ cần cộng các thành phần trong mặt phẳng nếu σz=0 (ứng suất phẳng) hoặc εz=0 và σz không làm việc (biến dạng phẳng). Nếu dùng γxy kĩ thuật, số hạng cắt là 1/2 τxy γxy = 2μ εxy²; đừng nhân 2 hai lần.',
       },
       {
         t: 'example',
-        title: 'Ví dụ 4.2 — So sánh phẳng nén và phẳng nén chéo',
-        problem: 'E = 210 GPa, ν = 0.3. Cho εx = 100×10⁻⁶, εy = -50×10⁻⁶, γxy = 0. (a) Xác định σx, σy trong phẳng nén. (b) Xác định σx, σy, σz trong phẳng nén chéo.',
+        title: 'Ví dụ 4.2 — So sánh ứng suất phẳng và biến dạng phẳng',
+        problem: 'E = 210 GPa, ν = 0.3. Cho εx = 100×10⁻⁶, εy = -50×10⁻⁶, γxy = 0. (a) Xác định σx, σy trong ứng suất phẳng. (b) Xác định σx, σy, σz trong biến dạng phẳng.',
         solution: [
           { t: 'p', x: '(a) Phẳng nén: factor = E/(1-ν²) = 210/0.91 = 230.77 GPa. σx = factor(100 + 0.3(-50))×10⁻⁶ = 230.77×85×10⁻⁶ GPa = 19.62 MPa; σy = factor(-50 + 0.3×100) = 230.77×(-20)×10⁻⁶ = -4.62 MPa.' },
           { t: 'p', x: '(b) Phẳng nén chéo: E′ = 210/0.91 = 230.77 GPa; ν′ = 0.3/0.7 = 0.42857. factor′ = E′/(1-ν′²) = 282.69 GPa. σx = 282.69×(100-21.43)×10⁻⁶ = 22.21 MPa; σy = 282.69×(-50+42.86)×10⁻⁶ = -2.02 MPa.' },
           { t: 'p', x: 'σz từ Hooke 3D: σz = λ(εx+εy), với λ = Eν/[(1+ν)(1-2ν)] = 210×0.3/(1.3×0.4) = 121.15 GPa. εx+εy = 50×10⁻⁶, nên σz ≈ 6.06 MPa. Đây là ứng suất dọc không có biến dạng dọc.' },
-          { t: 'callout', tone: 'warn', title: 'Không đồng nhất hai trạng thái', x: 'Cùng εx, εy nhưng σx, σy khác nhau giữa phẳng nén và phẳng nén chéo; σz chỉ xuất hiện trong phẳng nén chéo. Khi chọn mô hình, phải nêu rõ ràng buộc.' },
+          { t: 'callout', tone: 'warn', title: 'Không đồng nhất hai trạng thái', x: 'Cùng εx, εy nhưng σx, σy khác nhau giữa ứng suất phẳng và biến dạng phẳng; σz chỉ xuất hiện trong biến dạng phẳng. Khi chọn mô hình, phải nêu rõ ràng buộc.' },
         ],
         result: 'Phẳng nén: σx ≈ 19.62 MPa, σy ≈ -4.62 MPa. Phẳng nén chéo: σx ≈ 22.21 MPa, σy ≈ -2.02 MPa, σz ≈ 6.06 MPa.',
       },
@@ -139,7 +139,7 @@ export const LESSONS_B: Lesson[] = [
     exerciseIds: ['ex-4-6', 'ex-4-7', 'ex-4-8', 'ex-4-9', 'ex-4-10'],
     keyTakeaways: [
       'Plane stress σz=0; plane strain εz=0; không hoán đổi hai ràng buộc.',
-      'E′, ν′ chỉ cho phần trong mặt phẳng của phẳng nén chéo.',
+      'E′, ν′ chỉ cho phần trong mặt phẳng của biến dạng phẳng.',
       'w = 1/2 σij εij; cẩn thận γxy = 2εxy.',
     ],
     references: [
@@ -218,19 +218,19 @@ export const LESSONS_B: Lesson[] = [
     title: 'Biện luận bài toán phẳng Descartes và điều kiện biên',
     titleEn: 'Cartesian plane boundary-value problems',
     summary:
-      'Từ hàm Airy, áp dụng điều kiện biên để xác định hằng số, tính ứng suất/biến dạng, và kiểm tra tính nhất quán. Trình bày quy trình biện luận và một ví dụ liên hệ biến dạng phẳng nén.',
+      'Từ hàm Airy, áp dụng điều kiện biên để xác định hằng số, tính ứng suất/biến dạng, và kiểm tra tính nhất quán. Trình bày quy trình biện luận và một ví dụ liên hệ biến dạng ứng suất phẳng.',
     minutes: 40,
     objectives: [
       'Áp dụng điều kiện biên trên cạnh thẳng/đầu vào nghiệm φ đa thức.',
-      'Tính σ, ε, γ từ φ và Hooke phẳng nén.',
+      'Tính σ, ε, γ từ φ và Hooke ứng suất phẳng.',
       'Kiểm tra cân bằng, nhất quán và điều kiện biên sau khi xác định hằng số.',
       'Nhận biết bài toán thiếu/ thừa điều kiện biên.',
     ],
-    prerequisites: ['Chương 5.1', 'Chương 4: Hooke phẳng nén'],
+    prerequisites: ['Chương 5.1', 'Chương 4: Hooke ứng suất phẳng'],
     content: [
       {
         t: 'p',
-        x: 'Quy trình điển hình: (1) chọn dạng φ phù hợp với kích thước/tải; (2) tính σ từ φ; (3) dùng Hooke phẳng nén để tính ε, γ; (4) áp điều kiện biên để tìm hằng số; (5) kiểm tra lại cân bằng, nhất quán và điều kiện biên. Điều kiện biên có thể là u cho trước, t cho trước, hoặc hỗn hợp.',
+        x: 'Quy trình điển hình: (1) chọn dạng φ phù hợp với kích thước/tải; (2) tính σ từ φ; (3) dùng Hooke ứng suất phẳng để tính ε, γ; (4) áp điều kiện biên để tìm hằng số; (5) kiểm tra lại cân bằng, nhất quán và điều kiện biên. Điều kiện biên có thể là u cho trước, t cho trước, hoặc hỗn hợp.',
       },
       {
         t: 'p',
@@ -238,10 +238,10 @@ export const LESSONS_B: Lesson[] = [
       },
       {
         t: 'example',
-        title: 'Ví dụ 5.2 — Từ φ = (τ0/2)xy² đến biến dạng phẳng nén',
-        problem: 'Tiếp tục ví dụ 5.1 với τ0 = 10 MPa, E = 200 GPa, ν = 0.3, trạng thái phẳng nén. Tính εx, εy, γxy tại một điểm (x, y) và kiểm tra điều kiện nhất quán 2D.',
+        title: 'Ví dụ 5.2 — Từ φ = (τ0/2)xy² đến biến dạng ứng suất phẳng',
+        problem: 'Tiếp tục ví dụ 5.1 với τ0 = 10 MPa, E = 200 GPa, ν = 0.3, trạng thái ứng suất phẳng. Tính εx, εy, γxy tại một điểm (x, y) và kiểm tra điều kiện nhất quán 2D.',
         solution: [
-          { t: 'p', x: 'Ứng suất: σx = τ0 x, σy = 0, τxy = -τ0 y. Hooke phẳng nén: εx = (σx - νσy)/E = τ0 x/E; εy = (σy - νσx)/E = -ν τ0 x/E; γxy = τxy/G = -τ0 y/G.' },
+          { t: 'p', x: 'Ứng suất: σx = τ0 x, σy = 0, τxy = -τ0 y. Hooke ứng suất phẳng: εx = (σx - νσy)/E = τ0 x/E; εy = (σy - νσx)/E = -ν τ0 x/E; γxy = τxy/G = -τ0 y/G.' },
           { t: 'math', tex: '\\varepsilon_x = \\frac{\\tau_0 x}{E}, \\quad \\varepsilon_y = -\\frac{\\nu \\tau_0 x}{E}, \\quad \\gamma_{xy} = -\\frac{\\tau_0 y}{G}', display: true },
           { t: 'p', x: 'Nhất quán: ∂²εx/∂y² = 0; ∂²εy/∂x² = 0; ∂²εxy/∂x∂y = 0 (vì εxy không phụ thuộc x); tổng = 0. Thỏa. Nếu y phụ thuộc x trong biên, cần tính lại.' },
           { t: 'callout', tone: 'info', title: 'Ý nghĩa', x: 'Trường ứng suất này có σx thay đổi theo x, không phải ứng suất đều; điều kiện biên phải phù hợp với dạng φ. Ví dụ chỉ minh họa quy trình, không phải giải một bài toán biên hoàn chỉnh.' },
@@ -252,7 +252,7 @@ export const LESSONS_B: Lesson[] = [
         t: 'callout',
         tone: 'warn',
         title: 'Lỗi thường gặp',
-        x: '(1) Áp điều kiện u cho cả cạnh mà chỉ có tải, hoặc ngược lại. (2) Dùng E cho phẳng nén chéo. (3) Quên đổi dấu τxy từ φ. (4) Không kiểm tra điều kiện biên sau khi tìm hằng số. (5) Coi φ là duy nhất; φ cộng hằng số/đạo hàm của hàm harmonic không đổi ứng suất, cần chọn quy ước.',
+        x: '(1) Áp điều kiện u cho cả cạnh mà chỉ có tải, hoặc ngược lại. (2) Dùng E cho biến dạng phẳng. (3) Quên đổi dấu τxy từ φ. (4) Không kiểm tra điều kiện biên sau khi tìm hằng số. (5) Coi φ là duy nhất; φ cộng hằng số/đạo hàm của hàm harmonic không đổi ứng suất, cần chọn quy ước.',
       },
       { t: 'exids', ids: ['ex-5-6', 'ex-5-7', 'ex-5-8', 'ex-5-9'] },
       { t: 'formulaIds', ids: ['airie-2d', 'plane-stress-hooke', 'plane-compatibility'] },
