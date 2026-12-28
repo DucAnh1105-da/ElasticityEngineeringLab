@@ -148,7 +148,7 @@ export const LESSONS_C: Lesson[] = [
       { t: 'math', tex: '\\varepsilon_x = -z\\frac{\\partial^2 w}{\\partial x^2}, \\quad \\varepsilon_y = -z\\frac{\\partial^2 w}{\\partial y^2}, \\quad \\gamma_{xy} = -2z\\frac{\\partial^2 w}{\\partial x\\partial y}', display: true, caption: 'Biến dạng tấm Kirchhoff.' },
       {
         t: 'p',
-        x: 'Với vật liệu đồng chất đẳng hướng và phẳng nén (σz = τxz = τyz ≈ 0), mật độ năng lượng uốn cho độ cứng',
+        x: 'Với vật liệu đồng chất đẳng hướng và ứng suất phẳng (σz = τxz = τyz ≈ 0), mật độ năng lượng uốn cho độ cứng',
       },
       { t: 'math', tex: 'D = \\frac{Eh^3}{12(1-\\nu^2)}', display: true, caption: 'Độ cứng uốn trụ.' },
       { t: 'math', tex: 'D\\nabla^4 w = q', display: true, caption: 'Phương trình Kirchhoff; w và q cùng chiều dương.' },
