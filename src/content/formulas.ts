@@ -9,7 +9,7 @@ export const FORMULAS: Formula[] = [
     tex: 'a_i b_i = \\sum_{i=1}^{n} a_i b_i',
     conditions: 'Chỉ số lặp lại trong một tích số được tổng hợp; chỉ số tự do phải còn lại.',
     chapterId: 'ch1',
-    note: 'Không lặp lại chỉ số thì không tổng hợp.',
+    note: 'Trong ký hiệu tensor tổng quát, chỉ số lặp thường xuất hiện một lần trên và một lần dưới; dạng a_i b_i được dùng ở đây theo metric Euclid trong hệ Descartes trực chuẩn.',
   },
   {
     id: 'kronecker',
