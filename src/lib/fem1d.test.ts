@@ -51,6 +51,23 @@ describe('1D bar FEM', () => {
     expect(Number.isFinite(r.maxError)).toBe(true);
   });
 
+  it('uses the correct piecewise exact solution for an interior fixed node', () => {
+    const tipModel = createBarModel({ length: L, E, A, elements: 4, fixedNode: 2, loadCase: 'tip', tipLoad: 10000 });
+    const tip = solveFem1D(tipModel);
+    expect(tip.u[0]).toBeCloseTo(0, 12);
+    expect(tip.u[1]).toBeCloseTo(0, 12);
+    expect(tip.u[2]).toBeCloseTo(0, 12);
+    expect(tip.tipFem).toBeCloseTo(10000 * (L / 2) / EA, 12);
+    expect(tip.maxError).toBeLessThan(1e-12);
+
+    const p = 10000;
+    const distributedModel = createBarModel({ length: L, E, A, elements: 4, fixedNode: 2, loadCase: 'distributed', distributedLoad: p });
+    const distributed = solveFem1D(distributedModel);
+    expect(distributed.u[2]).toBeCloseTo(0, 12);
+    expect(distributed.maxError).toBeLessThan(1e-12);
+    expect(distributed.tipFem).toBeCloseTo((p / EA) * 0.5, 12);
+  });
+
   it('rejects invalid geometry/load', () => {
     expect(() => createBarModel({ length: 0, E, A, elements: 1, loadCase: 'tip', tipLoad: 1 })).toThrow();
     expect(() => createBarModel({ length: L, E, A: 0, elements: 1, loadCase: 'tip', tipLoad: 1 })).toThrow();
