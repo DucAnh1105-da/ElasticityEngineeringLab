@@ -33,7 +33,7 @@
 
 ## Supplementary (không thay thế Core)
 
-- Giới thiệu sâu hơn về FEM/giá trị riêng/phương thức toàn phương nếu ngoài phạm vi môn; trình bày ngắn, có mục đích và liên kết Ch.8.
+- Giới thiệu sâu hơn về FEM/giá trị riêng/phương thức toàn phương nếu ngoài phạm vi môn; trình bày ngắn, có mục đích và ghi rõ là phần bổ trợ, không gắn vào Ch.8.
 - Ví dụ Python/MATLAB cho FEM 1D để hiểu thuật toán; không phải nội dung cốt lõi được xác nhận của tám chương AS2011 và không phải solver CAE tổng quát.
 - Trực quan hóa Mohr/đường cong ứng suất–biến dạng để hỗ trợ học, không mở rộng sang yếu cầu/phi tuyến.
 
