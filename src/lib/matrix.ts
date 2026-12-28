@@ -64,7 +64,7 @@ export function solveLinearSystem(
     x[r] = sum / a[r][r];
   }
 
-  const residual = a.map((row, i) => row.reduce((sum, v, j) => sum + v * x[j], 0) - b[i]);
+  // Report the residual of the original system, not the eliminated triangular system.\n  const residual = Ain.map((row, i) => row.reduce((sum, v, j) => sum + v * x[j], 0) - bin[i]);
   return {
     x,
     residual,
