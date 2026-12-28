@@ -104,7 +104,7 @@ export const LESSONS_A: Lesson[] = [
       'Tính gradien biến dạng và tensor biến dạng nhỏ từ trường chuyển vị.',
       'Phân biệt εij tensor với γij kĩ thuật, và nhận biết chuyển động cứng.',
       'Viết điều kiện tính nhất quán 2D/3D và giải thích vai trò của nó.',
-      'Nhận diện trạng thái phẳng nén chéo và giới hạn của biến dạng nhỏ.',
+      'Nhận diện trạng thái biến dạng phẳng và giới hạn của biến dạng nhỏ.',
     ],
     prerequisites: ['Chương 1: chỉ số, đạo hàm tensor', 'Đạo hàm riêng và đạo hàm bậc hai'],
     content: [
@@ -159,7 +159,7 @@ export const LESSONS_A: Lesson[] = [
         t: 'callout',
         tone: 'info',
         title: 'Biến dạng phẳng',
-        x: 'Trạng thái biến dạng phẳng (plane strain) có εzz = γxz = γyz = 0: mặt đứng tại hai đầu không biến đổi theo z. Đây là giả thiết cho đuct/đường hầm dài, không đồng nghĩa với σz = 0 (đó là phẳng nén/plane stress của tấm mỏng). Chương 4 sẽ liên hệ hai trạng thái này.',
+        x: 'Trạng thái biến dạng phẳng (plane strain) có εzz = γxz = γyz = 0: mặt đứng tại hai đầu không biến đổi theo z. Đây là giả thiết cho đuct/đường hầm dài, không đồng nghĩa với σz = 0 (đó là ứng suất phẳng/plane stress của tấm mỏng). Chương 4 sẽ liên hệ hai trạng thái này.',
       },
       { t: 'exids', ids: ['ex-2-1', 'ex-2-2', 'ex-2-3', 'ex-2-4', 'ex-2-5'] },
       { t: 'formulaIds', ids: ['deformation-gradient', 'small-strain', 'rigid-motion', 'compatibility', 'plane-strain-def'] },
