@@ -1,5 +1,7 @@
 # Mechanics of Elasticity — Lý thuyết đàn hồi (AS2011)
 
+Website: https://ducanh1105-da.github.io/ElasticityEngineeringLab/
+
 Nền tảng học tập cho môn **Lý thuyết đàn hồi** tại HCMUT, được xây dựng với React + TypeScript + Vite. Nội dung Core bám chương trình/slide AS2011, có công cụ tensor, FEM 1D, ngân hàng câu hỏi có chấm điểm, thi thử, theo dõi thành thạo và phòng học cá nhân. Toàn bộ dữ liệu học tập lưu trong `localStorage` trên trình duyệt; không có backend.
 
 ## Các tính năng đã triển khai
@@ -65,7 +67,9 @@ Toàn bộ dữ liệu nằm dưới key `mechanics-elasticity-state-v1` trong `
 
 ## Triển khai
 
-GitHub Pages bằng GitHub Actions: `.github/workflows/deploy.yml`. Vite dùng `base: './'` và HashRouter nên phù hợp static hosting. Cần push repository và bật Pages từ source `main`/workflow. Bản local hiện chưa được deploy lên URL công khai.
+Đã deploy lên GitHub Pages: https://ducanh1105-da.github.io/ElasticityEngineeringLab/
+
+Nguồn Pages hiện là nhánh `gh-pages` (root), chứa bản build `dist/`. Cách này được dùng vì token OAuth của `gh` chưa có scope `workflow`, nên không push được `.github/workflows/deploy.yml`. Vite dùng `base: './'` và HashRouter nên phù hợp static hosting. Muốn chuyển về GitHub Actions, cần mở rộng scope `workflow` cho credential GitHub rồi thêm workflow và đẩy lại; khi đó có thể đặt Pages source về `GitHub Actions`.
 
 ## Giới hạn còn lại
 

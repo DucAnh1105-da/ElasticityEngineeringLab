@@ -52,7 +52,7 @@ npm run build
 npm run preview
 ```
 
-`npm run build` chạy `tsc -b && vite build`. GitHub Actions (`/.github/workflows/deploy.yml`) cài đặt, kiểm thử, build, upload artifact và deploy Pages. `dist/` không cần commit; build lại trong CI.
+`npm run build` chạy `tsc -b && vite build`. Bản deploy hiện dùng nhánh `gh-pages` (root) với bản build `dist/`; `.github/workflows/deploy.yml` có thể dùng lại sau khi credential có scope `workflow`. `dist/` không cần commit trong `main`, nhưng được đưa vào `gh-pages` để Pages phục vụ.
 
 ## Quy ước kỹ thuật
 
