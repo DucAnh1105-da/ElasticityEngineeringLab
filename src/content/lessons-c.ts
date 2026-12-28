@@ -284,7 +284,7 @@ export const LESSONS_C: Lesson[] = [
           { t: 'p', x: 'Mr tại tâm: từ công thức, w,rr(0) = -4q a²/(64D), (1/r)w,r(0) = -4q a²/(64D); tổng = -(1+ν)q a²/(16D); Mr = -D×(tổng) = q a²(1+ν)/16 = 10×10³×0.0625×1.3/16 ≈ 50.8 N·m/m.' },
           { t: 'callout', tone: 'info', title: 'Chế độ biên', x: 'Hình thức w ∝ (a²-r²)² thỏa w=0 và w,r=0 tại r=a, tức kẹp. Nếu đề bài là chống phẳng, dùng nghiệm chuỗi/khác; không dùng công thức này cho phẳng.' },
         ],
-        result: 'w_max ≈ 0.27 µm; Mr(center) ≈ 78.1 N·m/m (kẹp).',
+        result: 'w_max ≈ 0.27 µm; Mr(center) ≈ 50.8 N·m/m (kẹp).',
       },
       { t: 'exids', ids: ['ex-8-1', 'ex-8-2', 'ex-8-3', 'ex-8-4'] },
       { t: 'formulaIds', ids: ['polar-plate-equation', 'polar-plate-stresses', 'polar-plate-boundary', 'axisymmetric-plate'] },
