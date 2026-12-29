@@ -24,7 +24,7 @@ export const LESSONS_B: Lesson[] = [
       { t: 'math', tex: '\\sigma_{ij} = C_{ijkl} \\varepsilon_{kl}', display: true, caption: 'Quy tắc Hooke tổng quát (tensor cưỡng bức C).' },
       {
         t: 'p',
-        x: 'Cijkl có các tính đối xứng: Cijkl = Cklij (đối xứng cặp cặp, từ năng lượng), Cijkl = Cjikl (đối xứng i,j, từ σ đối xứng), Cijkl = Cijlk (đối xứng k,l, từ ε đối xứng). Các tính này giảm số hệ số độc lập. Trong 3D, 3×3×3×3 = 81 số hạng; với các đối xứng trên, tối đa 21 hệ số độc lập. Nếu vật liệu còn đối xứng thêm (cuba, hexagon, ...), số đó giảm further.',
+        x: 'Cijkl có các tính đối xứng: Cijkl = Cklij (đối xứng cặp, từ năng lượng), Cijkl = Cjikl (đối xứng i,j, từ σ đối xứng), Cijkl = Cijlk (đối xứng k,l, từ ε đối xứng). Các tính này giảm số hệ số độc lập. Trong 3D, 3×3×3×3 = 81 số hạng; với các đối xứng trên, tối đa 21 hệ số độc lập. Nếu vật liệu còn đối xứng thêm (cuba, hexagon, ...), số lượng hệ số độc lập tiếp tục giảm.',
       },
       { t: 'math', tex: 'C_{ijkl} = C_{klij} = C_{jikl} = C_{ijlk} \\;\\Rightarrow\\; \\text{tối đa 21 hệ số (3D)}', display: true, caption: 'Đếm hệ số cưỡng bức độc lập.' },
       {
@@ -41,10 +41,10 @@ export const LESSONS_B: Lesson[] = [
         t: 'p',
         x: 'Hệ số Lamé được định nghĩa từ E và ν; μ là môđun cắt G. Chú ý: không phải mọi cặp (E, ν) đều vật lý; cần E > 0 và -1 < ν < 1/2 để λ, μ, K, G dương (hoặc tối thiểu ổn định).',
       },
-      { t: 'math', tex: '\\lambda = \\frac{E\\nu}{(1+\\nu)(1-2\\nu)}, \\quad \\mu = G = \\frac{E}{2(1+\\nu)}, \\quad K = \\lambda + \\frac{2}{3}\\mu', display: true, caption: 'Hệ số Lamé và môđun thử.' },
+      { t: 'math', tex: '\\lambda = \\frac{E\\nu}{(1+\\nu)(1-2\\nu)}, \\quad \\mu = G = \\frac{E}{2(1+\\nu)}, \\quad K = \\lambda + \\frac{2}{3}\\mu', display: true, caption: 'Hệ số Lamé và môđun thể tích.' },
       {
         t: 'p',
-        x: 'Với trạng thái ứng suất phẳng (plane stress), σz = τxz = τyz = 0. Phần trong mặt phẳng vẫn dùng công thức 3D với σz = 0; độ dày z co/giãn theo εz = -ν/E(σx + σy). Với biến dạng phẳng (plane strain), εz = γxz = γyz = 0; phần trong mặt phẳng tương đương một vật liệu với E′ = E/(1-ν²), ν′ = ν/(1-ν), nhưng σz ≠ 0 nhưng εz = 0 nên không đóng góp vào công biến dạng theo phương z.',
+        x: 'Với trạng thái ứng suất phẳng (plane stress), σz = τxz = τyz = 0. Phần trong mặt phẳng vẫn dùng công thức 3D với σz = 0; độ dày z co/giãn theo εz = -ν/E(σx + σy). Với biến dạng phẳng (plane strain), εz = γxz = γyz = 0; phần trong mặt phẳng tương đương một vật liệu với E′ = E/(1-ν²), ν′ = ν/(1-ν), trong khi σz có thể khác 0 và εz = 0 nên không đóng góp vào công biến dạng theo phương z.',
       },
       { t: 'math', tex: 'E^\\prime = \\frac{E}{1-\\nu^2}, \\quad \\nu^\\prime = \\frac{\\nu}{1-\\nu}', display: true, caption: 'Hệ số hiệu dụng cho biến dạng phẳng.' },
       {
@@ -133,7 +133,7 @@ export const LESSONS_B: Lesson[] = [
       },
       { t: 'exids', ids: ['ex-4-6', 'ex-4-7', 'ex-4-8', 'ex-4-9', 'ex-4-10'] },
       { t: 'formulaIds', ids: ['plane-stress-hooke', 'plane-strain-hooke', 'energy-density', 'total-energy', 'lame-constants'] },
-      { t: 'p', x: 'Kiểm tra chéo: với ν=0, E′=E, ν′=0, hai mô hình trùng nhau; với ν→0.5⁻, λ và K tăng vĩ đại (đàn hồi gần đẳng tích), nhưng E, G vẫn hữu hạn. Đây là dấu hiệu vật lý cần kiểm tra khi dùng số liệu.' },
+      { t: 'p', x: 'Kiểm tra chéo: với ν=0, E′=E, ν′=0, hai mô hình trùng nhau; với ν→0.5⁻, λ và K tăng rất lớn (đàn hồi gần đẳng tích), nhưng E, G vẫn hữu hạn. Đây là dấu hiệu vật lý cần kiểm tra khi dùng số liệu.' },
     ],
     formulaIds: ['plane-stress-hooke', 'plane-strain-hooke', 'energy-density', 'total-energy', 'lame-constants'],
     exerciseIds: ['ex-4-6', 'ex-4-7', 'ex-4-8', 'ex-4-9', 'ex-4-10'],
