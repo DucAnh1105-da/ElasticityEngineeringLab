@@ -17,10 +17,12 @@
 | Ch.4 | Ứng xử vật liệu đàn hồi tuyến tính | Tensor đàn hồi, Hooke 3D, hệ số Lamé, plane stress/plane strain, năng lượng biến dạng và mật độ năng lượng. |
 | Ch.5 | Bài toán phẳng trong hệ tọa độ Descartes | Cân bằng, tương thích, hàm ứng suất Airy, phương trình biharmonic, nghiệm và điều kiện biên. |
 | Ch.6 | Bài toán phẳng trong hệ tọa độ cực | Biến đổi tọa độ, biến dạng và cân bằng cực, hàm Airy cực, phương trình biharmonic cực. |
-| Ch.7 | Bài toán tấm mỏng chịu uốn (Descartes) | Giả thiết Kirchhoff–Love, động học tấm, độ cứng uốn, phương trình tấm, điều kiện biên, mômen và nghiệm Navier. |
-| Ch.8 | Bài toán tấm mỏng chịu uốn (tọa độ cực/trụ) | Phương trình tấm trong tọa độ cực, mômen radial/vòng, điều kiện biên và nghiệm trục đối xứng. |
+| Ch.7 | Lý thuyết tấm mỏng chịu uốn (Descartes) | Giả thiết Kirchhoff–Love, động học w(x,y), độ cứng uốn D = Eh³/[12(1-ν²)], phương trình bậc bốn D∇⁴w = q, ứng suất mômen, điều kiện biên kẹp/phẳng/tự do, giải pháp Navier cho tấm chữ nhật chống phẳng chịu tải đều. |
+| Ch.8 | Lý thuyết tấm mỏng chịu uốn (tọa độ trụ) | Mở rộng Kirchhoff sang cực/trụ: Laplacian/biharmonic polar, mômen Mr/Mθ/Mrθ, điều kiện biên trên r=a, nghiệm trục đối xứng, kiểm tra tại r=0 và giới hạn lý thuyết mỏng. |
 
 > Danh sách bài/câu hỏi là dữ liệu thật của app (`src/content`, `src/data`); nếu chương trình chính thức thay đổi, cập nhật `src/content/chapters.ts`, `src/content/lessons-*.ts`, `src/content/formulas.ts` và dữ liệu bài tập tương ứng cùng bảng này.
+>
+> **Lưu ý Ch.7–8:** đây là lý thuyết tấm mỏng chịu uốn, không phải bài toán 3D tổng quát, FEM/phi tuyến. Ch.7 dùng tọa độ Descartes; Ch.8 dùng tọa độ trụ/cực. Nội dung FEM/phi tuyến/Mindlin (nếu có) là phần bổ trợ, không thay thế Core.
 
 ## Prerequisite
 

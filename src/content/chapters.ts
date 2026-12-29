@@ -133,7 +133,7 @@ export const CHAPTERS: Chapter[] = [
     title: 'Bài toán tấm mỏng chịu uốn (Descartes)',
     titleEn: 'Thin-plate bending in Cartesian coordinates',
     summary:
-      'Lý thuyết tấm mỏng Kirchhoff: giả thiết, động học, độ cứng uốn trụ, phương trình bậc bốn, điều kiện biên, ứng suất mômen và giải pháp Navier cho tấm chữ nhật ứng chịu phẳng chịu tải đều.',
+      'Lý thuyết tấm mỏng Kirchhoff: giả thiết, động học, độ cứng uốn trụ, phương trình bậc bốn, điều kiện biên, ứng suất mômen và giải pháp Navier cho tấm chữ nhật chống phẳng chịu tải đều.',
     lessons: ['ch7-1', 'ch7-2'],
     prerequisites: ['Chương 4: Hooke 2D/3D, năng lượng', 'Chương 5: biharmonic, đạo hàm bậc bốn'],
     keyFormulaIds: ['kirchhoff-assumptions', 'plate-kinematics', 'plate-D', 'plate-equation', 'plate-stresses', 'boundary-plate', 'navier-plate', 'plate-energy'],
