@@ -107,7 +107,7 @@ function keywordMatches(q: Question, input: string): { matched: string[]; missin
   const normalized = normalizeVN(input);
   const matched = required.filter((keyword) => {
     const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, (character) => '\\' + character);
-    return new RegExp('(?:^|\\s)' + escaped + '(?:$|\\s)').test(normalized);
+    return new RegExp('(?:^|\\s)' + escaped + '(?:$|\\s|[^a-z0-9])').test(normalized);
   });
   return { matched, missing: required.filter((keyword) => !matched.includes(keyword)) };
 }
