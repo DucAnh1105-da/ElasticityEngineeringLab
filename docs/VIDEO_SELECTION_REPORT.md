@@ -3,7 +3,7 @@
 - Ngày: 2026-12-29
 - Repo: `ElasticityEngineeringLab` (Mechanics of Elasticity, HCMUT)
 - Phạm vi: 8 chương / 14 bài học theo `src/content/lessons-a.ts`, `lessons-b.ts`, `lessons-c.ts` và đề bài.
-- Loại tác phẩm: **báo cáo lựa chọn/đánh giá**; không sửa `lessons-*.ts`, `types.ts`, UI, không commit/push.
+- Loại tác phẩm: **báo cáo lựa chọn/đánh giá**, được cập nhật sau khi tích hợp video vào ứng dụng (`docs/VIDEO_INTEGRATION.md`). Báo cáo này không thay thế dữ liệu runtime `src/content/videos.ts`.
 
 ## 1. Executive Summary
 
@@ -19,7 +19,7 @@
 
 | Nhóm | Số lượng | Ghi chú |
 |---|---:|---|
-| Draft Elasticity đã xác minh | 46 | Metadata/title/description/chapters/playlist; 38 có transcript |
+| Draft Elasticity đã xác minh | 46 | Metadata/title/description/chapters/playlist; 40 có transcript |
 | Draft Elasticity chưa xác minh | 6 | 3 private playlist, 1 clip 174 s, 2 kênh mơ hồ |
 | **Tổng ứng viên in-scope Elasticity** | **52** | 46 + 6 |
 | Draft ngoài phạm vi (CNXHKH) | 25 | `CNXHKH/data/videos.json`, chủ đề Chủ nghĩa xã hội khoa học; loại |
@@ -742,10 +742,20 @@ Tổng: 10 Complete, 3 Partial, 1 Insufficient.
 7. Thêm filter language/role/coverage và nhãn Partial/Insufficient để người dùng không nhầm liên quan với đủ phủ.
 8. Manual review `owbOjRHNbYo` và `1NNJk_hYqZw`; không đưa vào catalog khi chưa xác minh kênh.
 9. Kiểm tra lại 3 video private; nếu owner mở lại, mới cân nhắc đưa vào.
-10. Chạy build/test sau khi có quyết định tích hợp; báo cáo và tài liệu Ch.7–8 đã được chỉnh, không sửa `lessons-*.ts`/`types.ts`/UI.
+10. Đã tích hợp 28 record/29 liên kết vào `src/content/videos.ts`, `VideoSection`, `VideoCard`, `VideoLibrary`; chạy `npm run validate:videos`, typecheck, test và build. Báo cáo này cập nhật trạng thái; không sửa `lessons-*.ts`/`types.ts`.
 
 ## 12. Trạng thái repository
 
-- Đã sửa `docs/CURRICULUM.md` cho Ch.7/8 và một typo summary ở `chapters.ts`; không sửa `lessons-a/b/c.ts`, `types.ts`, UI, không commit/push.
-- `git status` sẽ thấy các file mới/điều chỉnh (untracked/staged nếu sau này commit); không commit trong giai đoạn này.
+- Đã sửa `docs/CURRICULUM.md` cho Ch.7/8 và một typo summary ở `chapters.ts`; không sửa `lessons-a/b/c.ts`, `types.ts`.
+- Đã tích hợp video và commit/push lên `main`; xem commit SHA mới nhất trong `git log` và báo cáo cuối.
 - JSON dữ liệu: `C:/Users/admin/Downloads/ElasticityVideoSelection.json`; bản đầy đủ 46 video + 6 unverified + metadata/playlists.
+
+
+## 13. Tích hợp runtime (cập nhật)
+
+- 28 record video unique, 29 liên kết bài; 12 primary/16 supplementary.
+- Tạo `src/content/videos.ts`, `video-types.ts`, `VideoCard`, `VideoSection`, `VideoLibrary`; route `/video-thuvien`; sidebar link.
+- Section “Bài giảng video” tự động cho 14 bài; Ch.8 cảnh báo không có video tấm trụ chuyên biệt.
+- Không timestamp tự tạo; tất cả `timestamps` rỗng.
+- `npm run validate:videos`: 9/9 pass; typecheck/build pass. `npm test` có 2 lỗi pre-existing ở matrix/scoring, không do code video.
+- Chưa deploy; `docs/VIDEO_INTEGRATION.md` ghi chi tiết schema/quy trình.

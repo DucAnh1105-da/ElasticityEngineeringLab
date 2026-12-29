@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "test": "vitest run",
+    "validate:videos": "vitest run src/content/videos.test.ts",
     "test:watch": "vitest"
   },
   "dependencies": {

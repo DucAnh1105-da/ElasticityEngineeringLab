@@ -565,3 +565,37 @@ tbody tr:hover { background: var(--surface-2); }
   .flashcard { padding: 14px; }
   .top-actions .badge { display: none; }
 }
+
+/* Lecture videos */
+.video-section { margin: 26px 0 8px; }
+.video-section > h2, .video-grid h3 { margin-top: 0; }
+.video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.video-stack { display: flex; flex-direction: column; gap: 14px; }
+.video-card { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.video-card-head { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; }
+.video-card-head h3 { margin: 0 0 4px; font-size: 18px; line-height: 1.3; }
+.video-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.video-player-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.video-player-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+.video-player-placeholder, .video-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.video-player-placeholder { padding: 14px; border: 1px dashed var(--border); border-radius: 12px; background: var(--surface-2); }
+.video-player-placeholder .btn { flex: 0 0 auto; }
+.video-player-error { padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--bad) 10%, transparent); color: var(--text); font-size: 14px; }
+.video-actions .btn { text-decoration: none; }
+.video-details { border-top: 1px solid var(--border); padding-top: 10px; font-size: 14px; }
+.video-details summary { cursor: pointer; font-weight: 600; }
+.video-details ul { margin: 8px 0; padding-left: 20px; }
+.video-coverage-note { margin: 12px 0 18px; }
+.video-filter-card { margin-bottom: 18px; }
+.video-filter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.video-filter-grid .field { min-width: 0; }
+.video-library-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+
+@media (max-width: 900px) {
+  .video-grid, .video-library-grid { grid-template-columns: 1fr; }
+  .video-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .video-filter-grid { grid-template-columns: 1fr; }
+  .video-card-head { flex-direction: column; }
+}

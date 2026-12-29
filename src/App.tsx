@@ -13,6 +13,7 @@ import FemDemo from './pages/FemDemo';
 import CodeLab from './pages/CodeLab';
 import StudyRoom from './pages/StudyRoom';
 import SearchPage from './pages/Search';
+import VideoLibrary from './pages/VideoLibrary';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="/code" element={<CodeLab />} />
           <Route path="/phien-dam" element={<StudyRoom />} />
           <Route path="/tim-kiem" element={<SearchPage />} />
+          <Route path="/video-thuvien" element={<VideoLibrary />} />
           <Route path="*" element={<div className="page"><PageHeaderFallback /></div>} />
         </Routes>
       </Layout>

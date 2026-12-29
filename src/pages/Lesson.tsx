@@ -7,6 +7,7 @@ import { getQuestion } from '../data';
 import { useAppState } from '../state/useApp';
 import { completeLesson, toggleBookmark, updateNote } from '../lib/storage';
 import { Blocks } from '../components/Blocks';
+import { VideoSection } from '../components/video/VideoSection';
 import { Badge, Button, Card, PageHeader } from '../components/ui';
 import { fmtDate } from '../lib/format';
 
@@ -84,6 +85,8 @@ export default function LessonPage() {
             <span><Badge>{questions.length} câu hỏi</Badge></span>
             {isDone ? <Badge tone="good">Hoàn thành {fmtDate(new Date(state.completedLessons[lesson.id]).getTime())}</Badge> : null}
           </div>
+
+          <VideoSection lesson={lesson} />
 
           <div className="objectives-grid">
             <Card>

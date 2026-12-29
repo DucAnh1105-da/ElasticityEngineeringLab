@@ -7,6 +7,7 @@ import { Badge } from '../components/ui';
 
 const items = [
   { to: '/hoc', label: 'Học tập', hint: '8 chương · 14 bài' },
+  { to: '/video-thuvien', label: 'Thư viện video', hint: '28 video · 14 bài' },
   { to: '/cong-thuc', label: 'Công thức', hint: '60 công thức' },
   { to: '/luyen-tap', label: 'Luyện tập', hint: 'Theo chương/chủ đề' },
   { to: '/thi', label: 'Thi thử', hint: 'Giữa kỳ/cuối kỳ' },
